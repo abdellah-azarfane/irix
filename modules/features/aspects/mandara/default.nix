@@ -13,10 +13,7 @@
 
       programs.mandara = {
         enable = true;
-        package = inputs.mandara.packages.${pkgs.system}.default.overrideAttrs (oldAttrs: {
-          buildInputs = (oldAttrs.buildInputs or [ ]) ++ [ pkgs.zstd ];
-        });
-        # Mandara Login (greetd + cage) replaces the previous display-manager
+        package = inputs.mandara.packages.${pkgs.system}.default;
         # greeter with the new shell.
         greeter.enable = true;
       };

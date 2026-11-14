@@ -35,6 +35,10 @@
         # --- UI & Reading Fonts ---
         inter
         merriweather # A highly legible, beautiful serif for academic reading/PDFs
+        # Best for arabic support
+        ibm-plex
+        amiri
+        kawkab-mono
 
         # --- Code & Terminal Fonts ---
         nerd-fonts.jetbrains-mono

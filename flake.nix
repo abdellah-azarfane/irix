@@ -23,12 +23,12 @@
     wrapper-modules.url = "github:BirdeeHub/nix-wrapper-modules";
     # hermes-agent.url = "github:NousResearch/hermes-agent";
 
+    helium-flake.url = "github:oxcl/nix-flake-helium-browser";
+    helium-flake.inputs.nixpkgs.follows = "nixpkgs";
+
     zen-browser-flake.url = "github:0xc000022070/zen-browser-flake";
     zen-browser-flake.inputs.nixpkgs.follows = "nixpkgs";
     zen-browser-flake.inputs.home-manager.follows = "home-manager";
-
-    helium-flake.url = "github:oxcl/nix-flake-helium-browser";
-    helium-flake.inputs.nixpkgs.follows = "nixpkgs";
 
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";

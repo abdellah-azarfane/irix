@@ -96,7 +96,7 @@
               place-within-backdrop = true;
             }
             {
-              matches = [ { namespace = "^quickshell$"; } ];
+              matches = [ { namespace = "^mandara-(wallpaper|desktop)$"; } ];
               place-within-backdrop = true;
             }
           ];
@@ -222,8 +222,8 @@
 
           overview = {
             zoom = 0.6;
+            backdrop-color = "rgba(0, 0, 0, 0.5)"; # Adjust the 0.5 for desired transparency
           };
-
           # ============================================================================
           # Startup
           # ============================================================================
@@ -342,7 +342,7 @@
             "Mod+comma".spawn-sh = "mandara msg studio";
             "Mod+space".spawn-sh = "mandara msg launcher toggle";
             "Mod+Escape".spawn-sh = "mandara msg lock";
-            "Mod+P".spawn-sh = "mandara msg session menu toggle";
+            "Mod+Alt+P".spawn-sh = "mandara msg session menu toggle";
             "Mod+Alt+E".spawn-sh = "mandara msg launcher toggle";
             "Mod+N".spawn-sh = "mandara msg nightlight on";
             "Mod+Alt+N".spawn-sh = "mandara msg nightlight off";
@@ -350,9 +350,8 @@
             "Mod+W".spawn-sh = "mandara msg wallpaper picker toggle";
             "Mod+Alt+W".spawn-sh = "mandara msg wallpaper picker toggle";
 
-            # Retired after the Mandara migration: no Mandara command exists for the
-            # ASUS fan-control panel, so Mod+M was left without a migrated bind
-            # (fan control is handled by the asusd service).
+            # Mirror focused output
+            "Mod+P".spawn-sh = "wl-mirror $(niri msg --json focused-output | jq -r .name)";
 
             # Mouse Scroll Bindings
             "Mod+WheelScrollDown" = _: {
