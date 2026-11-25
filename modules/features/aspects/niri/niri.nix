@@ -12,7 +12,7 @@
       # Custom options for this module
       options.terminal = lib.mkOption {
         type = lib.types.str;
-        default = "ghostty";
+        default = "kitty";
       };
 
       config = {
@@ -37,8 +37,8 @@
             DISPLAY = ":0";
             QT_QPA_PLATFORMTHEME = "qt6ct";
             XCURSOR_THEME = "Bibata-Modern-Classic";
+            __EGL_VENDOR_LIBRARY_FILENAMES = "/run/opengl-driver/share/glvnd/egl_vendor.d/50_mesa.json";
           };
-
           # ============================================================================
           # Input
           # ============================================================================
@@ -119,8 +119,28 @@
                 blur = true;
               };
             }
+            {
+              matches = [ { app-id = "^kitty$"; } ];
+              draw-border-with-background = false;
+              background-effect = {
+                blur = true;
+              };
+            }
+            {
+              matches = [ { app-id = "^kitty-floating$"; } ];
+              open-floating = true;
+              draw-border-with-background = false;
+              default-column-width = {
+                proportion = 0.55;
+              };
+              default-window-height = {
+                proportion = 0.60;
+              };
+              background-effect = {
+                blur = true;
+              };
+            }
           ];
-
           # ============================================================================
           # Layout
           # ============================================================================
@@ -222,7 +242,7 @@
 
           overview = {
             zoom = 0.6;
-            backdrop-color = "rgba(0, 0, 0, 0.5)"; # Adjust the 0.5 for desired transparency
+            backdrop-color = "rgba(0, 0, 0, 0.3)"; # Adjust the 0.5 for desired transparency
           };
           # ============================================================================
           # Startup
@@ -251,7 +271,16 @@
           # Keybindings
           # ============================================================================
           binds = {
-            "Mod+Return".spawn = config.terminal;
+            "Mod+Return".spawn = [
+              config.terminal
+              "--single-instance"
+            ];
+            "Mod+Shift+Return".spawn = [
+              config.terminal
+              "--single-instance"
+              "--class"
+              "kitty-floating"
+            ];
             # APPS
             "Mod+E".spawn = [
               "emacsclient"
@@ -348,10 +377,6 @@
             "Mod+Alt+N".spawn-sh = "mandara msg nightlight off";
             "Mod+Shift+N".spawn-sh = "mandara msg keep-awake toggle";
             "Mod+W".spawn-sh = "mandara msg wallpaper picker toggle";
-            "Mod+Alt+W".spawn-sh = "mandara msg wallpaper picker toggle";
-
-            # Mirror focused output
-            "Mod+P".spawn-sh = "wl-mirror $(niri msg --json focused-output | jq -r .name)";
 
             # Mouse Scroll Bindings
             "Mod+WheelScrollDown" = _: {
@@ -535,7 +560,7 @@
                 {
                   key = "y";
                   desc = "Tui fileManager";
-                  cmd = "yazi";
+                  cmd = "${config.terminal} --single-instance yazi";
                 }
                 {
                   key = "t";

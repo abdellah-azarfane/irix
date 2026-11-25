@@ -28,14 +28,21 @@
         };
 
         home.packages = with pkgs; [
-          # Required by Doom's core functionality
+          # Required by Emacs core functionality
           git
           ripgrep
           fd
+          gcc # C / C++
+          rustc # Rust (or cargo-script / rust-script for fast single-block runs)
+          cargo
+          jdk # Java (javac + java)
+          sqlite # SQLite CLI for quick local SQL blocks
           findutils
           gnumake
           libvterm
           dockfmt
+          nasm
+          binutils
           (hunspell.withDicts (
             dicts: with dicts; [
               fr-any

@@ -111,7 +111,7 @@
        json                                ; JavaScript Object Notation
        markdown                            ; writing docs for people to ignore
        nix                                 ; I hereby declare "nix geht mehr!"
-       (org +roam +pomodoro +pretty)      ; organize your plain life in plain text
+       (org +babel +roam +pomodoro +pretty)      ; organize your plain life in plain text
        (python +lsp +pyright +tree-sitter) ; beautiful is better than ugly
        (rust +lsp +tree-sitter)            ; Fe2O3.unwrap().unwrap().unwrap().fall()
        sh                                  ; she sells {ba,z,fi}sh shells on the C xor
@@ -142,7 +142,7 @@
        ;;hy                                ; readability of scheme w/ speed of python
        ;;idris                             ; a language you can depend on
        ;;janet                             ; Fun fact: Janet is me!
-       ;;(java +lsp)                       ; the poster child for carpal tunnel syndrome
+       (java +lsp)                       ; the poster child for carpal tunnel syndrome
        (javascript +tree-sitter)           ; all(hope(abandon(ye(who(enter(here))))))
        julia                               ; a better, faster MATLAB
        ;;kotlin                             ; a better, slicker Java(Script)
@@ -168,7 +168,7 @@
        solidity                            ; do you need a blockchain? No.
        ;;swift                              ; who asked for emoji variables?
        ;;terra                              ; Earth and Moon in alignment for performance.
-       ;;web                                ; the tubes
+       web                                ; the tubes
        zig                                 ; C, but simpler
 
        :email

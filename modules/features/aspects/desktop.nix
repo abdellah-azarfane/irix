@@ -4,10 +4,8 @@
     {
       imports = [
         self.nixosModules.gtk
-        self.nixosModules.wallpaper
         self.nixosModules.development
         self.nixosModules.files
-        self.nixosModules.gaming
         self.nixosModules.yazi
         self.nixosModules.media
         self.nixosModules.terminals
@@ -38,11 +36,10 @@
         # Best for arabic support
         ibm-plex
         amiri
-        kawkab-mono
+        kawkab-mono-font
 
         # --- Code & Terminal Fonts ---
         nerd-fonts.jetbrains-mono
-        iosevka # Required for the Emacs variable-pitch configuration
         julia-mono # Flawless rendering for pure mathematics and informatics notation
 
         # --- Fallbacks & Compatibility ---
@@ -52,16 +49,19 @@
 
       fonts.fontconfig.defaultFonts = {
         serif = [
-          "Merriweather" # Prioritize modern elegance for documents
-          "Liberation Serif" # Fallback for strict Microsoft Times New Roman requirements
+          "Merriweather"
+          "Amiri"
+          "Liberation Serif"
         ];
         sansSerif = [
-          "Inter" # Prioritize modern UI scaling
-          "Liberation Sans" # Fallback for Arial requirements
+          "Inter"
+          "IBM Plex Sans Arabic"
+          "Liberation Sans"
         ];
         monospace = [
           "JetBrainsMono Nerd Font"
-          "JuliaMono" # Secondary fallback to catch advanced mathematical operators
+          "JuliaMono"
+          "Kawkab Mono"
         ];
       };
     };

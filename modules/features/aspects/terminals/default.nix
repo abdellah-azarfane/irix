@@ -7,8 +7,8 @@
     }:
     {
       imports = [
-        self.nixosModules.fish
-        self.nixosModules.ghostty
+        self.nixosModules.zsh
+        self.nixosModules.kitty
         self.nixosModules.shell-common
         self.nixosModules.nushell
         self.nixosModules.starship

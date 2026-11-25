@@ -59,7 +59,7 @@
           # Enables Starship integration for all shells
           enableNushellIntegration = true;
           enableBashIntegration = true;
-          enableFishIntegration = true;
+          enableZshIntegration = true;
 
           settings = {
             # Global Settings
@@ -104,7 +104,6 @@
             };
 
             directory = {
-              fish_style_pwd_dir_length = 1;
               format = "[$path]($style) ";
               read_only = "⌽ ";
               style = "bold ${c.color4}"; # Replaced hardcoded #4a7fff
@@ -387,7 +386,7 @@
               format = "[$indicator]($style) ";
               style = "white dimmed";
               disabled = true;
-              fish_indicator = "󰈺 ";
+              zsh_indicator = "󰈺 ";
               nu_indicator = "󰿈 ";
             };
 

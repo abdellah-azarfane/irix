@@ -69,8 +69,7 @@
             icon-theme = icon-theme-name;
           };
         };
-        # Qt theming (qt5ct/qt6ct color schemes) is now owned by Mandara, which
-        # applies app themes live via `mandara msg icons apply` / Studio.
+        # Qt theming (qt5ct/qt6ct color schemes)
         home.file.".local/share/icons/Papirus-Dark".source =
           "${icon-theme-package}/share/icons/Papirus-Dark";
       };

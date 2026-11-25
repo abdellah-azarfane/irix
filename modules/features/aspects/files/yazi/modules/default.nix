@@ -55,18 +55,18 @@
             opener = {
               edit = [
                 {
-                  run = "neovide %s";
+                  run = "emacsclient -c -a \"\" %s";
                   block = false;
                   desc = "Neovim";
                   for = "unix";
                 }
               ];
-            emacs = [
+              emacs = [
                 {
-                 run = "emacsclient -c -a \"\" %s";
-                 block = false;
-                 desc = "Emacs";
-                 for = "unix";
+                  run = "emacsclient -c -a \"\" %s";
+                  block = false;
+                  desc = "Emacs";
+                  for = "unix";
                 }
               ];
               image = [

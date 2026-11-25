@@ -6,6 +6,11 @@
       pkgs,
       ...
     }:
+    let
+      user = config.preferences.user.name;
+      mandaraPackage = inputs.mandara.packages.${pkgs.system}.default;
+      wallustPackage = config.home-manager.users.${user}.programs.wallust.package;
+    in
     {
       imports = [
         inputs.mandara.nixosModules.default
@@ -13,9 +18,10 @@
 
       programs.mandara = {
         enable = true;
-        package = inputs.mandara.packages.${pkgs.system}.default;
+        package = mandaraPackage;
         # greeter with the new shell.
         greeter.enable = true;
       };
+
     };
 }

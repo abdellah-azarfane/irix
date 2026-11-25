@@ -3,16 +3,19 @@
   flake.nixosModules.hardware =
     {
       pkgs,
+      inputs,
       config,
       lib,
       ...
     }:
     {
       # Bootloader & Kernel
-      # Bootloader & Kernel
+      nixpkgs.overlays = [
+        inputs.nix-cachyos-kernel.overlays.pinned
+      ];
       boot.loader.systemd-boot.enable = true;
       boot.loader.efi.canTouchEfiVariables = true;
-      boot.kernelPackages = pkgs.linuxPackages_zen;
+      boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-x86_64-v3;
       boot.consoleLogLevel = 4;
       boot.supportedFilesystems = [ "ntfs" ];
       boot.binfmt.emulatedSystems = [ "aarch64-linux" ];

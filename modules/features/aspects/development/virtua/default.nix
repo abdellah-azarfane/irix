@@ -14,6 +14,14 @@
         winbox
         winboat
         remmina
+        # Supports both 32-bit and 64-bit Windows apps (WoW64)
+        wineWow64Packages.waylandFull
+
+        # Essential for installing missing DLLs, fonts, .NET, VC++ runtimes, and VB6
+        winetricks
+
+        # Utility tools often needed by Windows installers & winetricks
+        cabextract
         # --- QEMU/KVM & Passthrough ---
         virt-manager # ADDED: To create and manage the VM
 

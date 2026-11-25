@@ -29,7 +29,7 @@
             "proto"
             "scss"
             "prisma"
-            "fish"
+            "zsh"
             "meson"
             "xml"
             "csv"

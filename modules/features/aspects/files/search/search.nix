@@ -59,7 +59,7 @@
         ## Atuin (Shell History Tracker)
         programs.atuin = {
           enable = true;
-          enableFishIntegration = true;
+          enableZshIntegration = true;
           settings = {
             auto_sync = false;
             sync_enabled = false;

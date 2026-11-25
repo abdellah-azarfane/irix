@@ -14,26 +14,9 @@
       (inputs."wrapper-modules".wrappers.niri.apply ({config, ...}: {
         inherit pkgs;
         env = {
-          EDITOR = lib.getExe self'.packages.neovim;
+          EDITOR = lib.getExe inputs.my-neovim.packages.${pkgs.stdenv.hostPlatform.system}.default;
         };
       })).wrapper;
-
-    # My primary flake shell with all of it's packages
-    packages.environment = inputs."wrapper-modules".lib.wrapPackage {
-      inherit pkgs;
-      package = self'.packages.fish;
-      runtimePkgs = [
-        pkgs.sshfs
-        # wrapped
-        self'.packages.lf
-        self'.packages.jujutsu
-        self'.packages.jjui
-        self'.packages.nix-check-bin
-      ];
-      env = {
-        EDITOR = lib.getExe self'.packages.neovimDynamic;
-      };
-    };
 
     packages.nix-check-bin = pkgs.writeShellApplication {
       name = "nix-check-bin";

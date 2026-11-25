@@ -3,7 +3,7 @@
   flake.nixosModules.hostProfileMainWorkstation =
     { pkgs, config, ... }:
     {
-      programs.fish.enable = true;
+      programs.zsh.enable = true;
 
       imports = [
         self.nixosModules.hostProfileLaptop
@@ -14,7 +14,7 @@
       ];
 
       # The primary user account itself is owned by modules/base/user.nix
-      # (via the `preferences.user` options) — including the fish shell.
+      # (via the `preferences.user` options) — including the zsh shell.
       # Only add host-specific extras here to avoid redefining the same
       # options twice (which NixOS rejects as non-unique).
       users.users.${config.preferences.user.name}.extraGroups = [

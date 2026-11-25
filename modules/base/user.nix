@@ -41,12 +41,12 @@
       };
 
       config = {
-        programs.fish.enable = true;
+        programs.zsh.enable = true;
         users.users.${cfg.name} = {
           isNormalUser = true;
           description = cfg.fullName;
           inherit (cfg) initialHashedPassword extraGroups;
-          shell = pkgs.fish;
+          shell = pkgs.zsh;
         };
       };
     };

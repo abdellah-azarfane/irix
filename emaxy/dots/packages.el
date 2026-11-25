@@ -10,11 +10,14 @@
 (package! org-roam-ui)
 (package! org-pomodoro)
 (package! org-modern)
-(package! flycheck-languagetool)
 
-;; --- Local LLM / Ollama pair-programming ---
-;; gptel is a thin, multi-backend client; it talks straight to Ollama's local HTTP API
+;; --- Databases & Languages ---
+(package! sql-indent)   ; Smart indentation for SQL / MySQL files
+(package! nasm-mode)    ; x86 Assembly
+(package! ob-rust)      ; Run Rust blocks in Org Babel
+
+;; --- Local LLM / Ollama ---
 (package! gptel)
 
 ;; --- Utilities ---
-(package! tldr)
+(package! tldr)         ; Quick CLI cheatsheets inside Emacs

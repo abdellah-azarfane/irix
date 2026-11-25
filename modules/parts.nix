@@ -25,21 +25,6 @@
         default = [ ];
         description = "Default systems used for perSystem evaluation.";
       };
-      theme = lib.mkOption {
-        type = lib.types.lazyAttrsOf lib.types.raw;
-        default = {
-          bg = "#282828";
-          fg = "#ebdbb2";
-          red = "#cc241d";
-          green = "#98971a";
-          yellow = "#d79921";
-          blue = "#458588";
-          purple = "#b16286";
-          aqua = "#689d6a";
-          orange = "#d65d0e";
-        };
-        description = "Shared color palette (Gruvbox-inspired).";
-      };
       mkNiriBinds = lib.mkOption {
         type = lib.types.raw;
         default = null;
@@ -60,10 +45,10 @@
         default = null;
         description = "Shared shell alias builder exported by the flake.";
       };
-      mkFishShellInit = lib.mkOption {
+      mkZshShellInit = lib.mkOption {
         type = lib.types.raw;
         default = null;
-        description = "Shared fish shell initialization snippet exported by the flake.";
+        description = "Shared zsh shell initialization snippet exported by the flake.";
       };
       diskoConfigurations = lib.mkOption {
         type = lib.types.lazyAttrsOf lib.types.raw;
@@ -109,14 +94,13 @@
     perSystem =
       { system, ... }:
       {
-        checks = lib.mapAttrs' (
-          name: cfg:
-          lib.nameValuePair "nixos-${name}" cfg.config.system.build.toplevel
-        ) (
-          lib.filterAttrs (
-            _: cfg: cfg.pkgs.stdenv.hostPlatform.system == system
-          ) config.flake.nixosConfigurations
-        );
+        checks =
+          lib.mapAttrs' (name: cfg: lib.nameValuePair "nixos-${name}" cfg.config.system.build.toplevel)
+            (
+              lib.filterAttrs (
+                _: cfg: cfg.pkgs.stdenv.hostPlatform.system == system
+              ) config.flake.nixosConfigurations
+            );
       };
   };
 }

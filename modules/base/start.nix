@@ -48,7 +48,7 @@
         };
         terminal = lib.mkOption {
           type = lib.types.str;
-          default = "ghostty";
+          default = "kitty";
         };
         imageViewer = lib.mkOption {
           type = lib.types.str;

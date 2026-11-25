@@ -1,33 +1,38 @@
-
-#+title: Irix Config
+#+title: Irix Doom Emacs Config
+#+author: Abdellah Azarfane
+#+property: header-args:emacs-lisp :tangle config.el :results silent
 
 * Table of Contents :toc:
 - [[#package-management-packagesel][Package Management (packages.el)]]
-- [[#identity][Identity]]
-- [[#sensible-defaults][Sensible Defaults]]
-- [[#doom-ui--theme][Doom UI & Theme]]
-- [[#french-spell-and-grammar-checking][French Spell and Grammar Checking]]
-  - [[#hooks-for-pgtk--daemon-nudge][Hooks for pgtk + daemon nudge]]
+- [[#identity--core-defaults][Identity & Core Defaults]]
+- [[#ui-theme--fonts][UI, Theme & Fonts]]
 - [[#keybindings][Keybindings]]
-- [[#performance-tuning-lsp--daemon][Performance tuning (LSP + daemon)]]
-- [[#lsp-clangd-cpp-rust-analyzer-rust-and-nil-nix][LSP: clangd (cpp), rust-analyzer (Rust), and nil (Nix)]]
-- [[#markdown][Markdown]]
-  - [[#headers][Headers]]
-  - [[#toggle-markdown-view][Toggle Markdown View]]
+- [[#performance-tuning-lsp--daemon][Performance Tuning (LSP + Daemon)]]
+- [[#programming-languages--lsp][Programming Languages & LSP]]
+  - [[#cc-clangd][C/C++ (clangd)]]
+  - [[#rust-rust-analyzer][Rust (rust-analyzer)]]
+  - [[#nix-nil--nixfmt][Nix (nil + nixfmt)]]
+  - [[#javascript--web][JavaScript & Web]]
+  - [[#python--machine-learning][Python & Machine Learning]]
+  - [[#sql--mysql-databases][SQL & MySQL (Databases)]]
 - [[#org-mode--knowledge-base][Org Mode & Knowledge Base]]
-  - [[#basic-settings][Basic Settings]]
-  - [[#headers-1][Headers]]
-  - [[#workflow--capture-templates][Workflow & Capture Templates]]
+  - [[#org-babel-languages][Org Babel Languages]]
+  - [[#basic-settings--org-modern][Basic Settings & Org Modern]]
+  - [[#headers][Headers]]
+  - [[#workflow-todos--capture-templates][Workflow, TODOs & Capture Templates]]
   - [[#org-roam-zettelkasten-knowledge-base][Org-roam: Zettelkasten Knowledge Base]]
   - [[#citar-bibliography--citations][Citar: Bibliography & Citations]]
   - [[#org-pomodoro-1201030][Org-Pomodoro (120/10/30)]]
   - [[#org-super-agenda][Org-super-agenda]]
-  - [[#plantuml-mode][Plantuml Mode]]
-- [[#ai-pair-programming-via-local-ollama][AI pair programming via local Ollama]]
+  - [[#plantuml-mode-uml-diagrams][PlantUML Mode (UML Diagrams)]]
+- [[#writing-markdown--spellchecking][Writing, Markdown & Spellchecking]]
+  - [[#french--english-spellchecking-hunspell][French & English Spellchecking (Hunspell)]]
+  - [[#markdown][Markdown]]
+- [[#ai-pair-programming-via-local-ollama][AI Pair Programming via Local Ollama]]
 - [[#dired-file-manager][Dired File Manager]]
 
 * Package Management (packages.el)
-This block handles all package downloads. When you run =doom sync=, Doom extracts this block into a hidden =packages.el= file automatically.
+Doom tangles this block into =packages.el= when you run =doom sync=.
 
 #+begin_src emacs-lisp :tangle packages.el
 ;; -*- no-byte-compile: t; -*-
@@ -42,82 +47,64 @@ This block handles all package downloads. When you run =doom sync=, Doom extract
 (package! org-roam-ui)
 (package! org-pomodoro)
 (package! org-modern)
-(package! flycheck-languagetool)
 
-;; --- Local LLM / Ollama pair-programming ---
-;; gptel is a thin, multi-backend client; it talks straight to Ollama's local HTTP API
+;; --- Databases & Languages ---
+(package! sql-indent)   ; Smart indentation for SQL / MySQL files
+(package! nasm-mode)    ; x86 Assembly
+(package! ob-rust)      ; Run Rust blocks in Org Babel
+
+;; --- Local LLM / Ollama ---
 (package! gptel)
 
 ;; --- Utilities ---
-(package! tldr)
+(package! tldr)         ; Quick CLI cheatsheets inside Emacs
 #+end_src
 
-* Identity
+* Identity & Core Defaults
 #+begin_src emacs-lisp
-(setq user-full-name "Azarfane Abdellah"
-      user-mail-address "abdellahazrfane@proton.me")
-#+end_src
+(setq user-full-name "Abdellah Azarfane"
+      user-mail-address "abdellahazarfane@proton.me")
 
-* Sensible Defaults
-#+begin_src emacs-lisp
-(setq display-line-numbers-type t)   ;; Turn line numbers on
-(setq confirm-kill-emacs nil)        ;; Don't confirm on exit
-(setq initial-buffer-choice 'eshell) ;; Eshell is initial buffer
+(setq display-line-numbers-type t     ; Change to 'relative if you prefer relative numbers
+      confirm-kill-emacs nil          ; Don't prompt on exit
+      initial-buffer-choice 'eshell   ; Start in eshell
+      scroll-margin 2
+      auto-save-default t)
 
-;; Use bash for internal Emacs processes
+;; Use bash for internal Emacs subprocesses (faster & POSIX-safe)
 (setq shell-file-name (executable-find "bash"))
 
-;; Use your favorite shell (Fish) for the terminal emulator
-(setq-default vterm-shell "/run/current-system/sw/bin/fish")
-(setq-default explicit-shell-file-name "/run/current-system/sw/bin/fish")
+;; Interactive terminal shell (change to fish if you prefer fish inside vterm)
+(setq-default vterm-shell "/run/current-system/sw/bin/zsh"
+              explicit-shell-file-name "/run/current-system/sw/bin/zsh")
 #+end_src
 
-* Doom UI & Theme
+* UI, Theme & Fonts
 #+begin_src emacs-lisp
-;; Add the local folder to the theme path
+;; Load local Ember theme
 (add-to-list 'custom-theme-load-path (concat doom-user-dir "themes/ember/"))
-
-;; Set the theme
 (setq doom-theme 'ember)
 
-;; Set default background opacity for all new frames (0-100, where 100 is fully opaque)
+;; Frame transparency (0-100)
 (add-to-list 'default-frame-alist '(alpha-background . 94))
-
-;; Apply it immediately to the current, already-open frame
 (set-frame-parameter nil 'alpha-background 94)
 
-;; Define your two distinct fonts
+;; Typography
+
+;; Coding (monospace) & Reading (variable-pitch)
 (setq doom-font (font-spec :family "JetBrainsMono Nerd Font" :size 12.0 :weight 'regular)
-      doom-variable-pitch-font (font-spec :family "Iosevka" :size 14.0))
+      doom-variable-pitch-font (font-spec :family "Merriweather" :size 13.0))
 
-;; Tell Doom to automatically use both in Org mode
+;; Use Merriweather for prose and JetBrainsMono for code blocks in Org-mode
 (add-hook 'org-mode-hook #'mixed-pitch-mode)
-#+end_src
 
-* French Spell and Grammar Checking
-Set Hunspell as the primary engine for flyspell and configure LanguageTool for French grammar checking.
+;; Explicit Arabic & Math fallbacks for Emacs
+(add-hook! 'after-setting-font-hook
+  (set-fontset-font t 'arabic (font-spec :family "IBM Plex Sans Arabic" :size 14.0))
+  (set-fontset-font t 'mathematical (font-spec :family "JuliaMono")))
 
-#+begin_src emacs-lisp
-(after! ispell
-  (setq ispell-program-name "hunspell"
-        ispell-dictionary "fr-toutesvariantes,en_US")
-  
-  ;; Use the local alist which takes strict precedence and won't be overwritten
-  (setq ispell-local-dictionary-alist
-        '(("fr-toutesvariantes,en_US"
-           "[[:alpha:]]"
-           "[^[:alpha:]]"
-           "[']"
-           nil
-           ("-d" "fr-toutesvariantes,en_US")
-           nil
-           utf-8))))
-#+end_src
-
-** Hooks for pgtk + daemon nudge
-#+begin_src emacs-lisp
+;; PGTK + daemon font reload nudge
 (add-hook 'server-after-make-frame-hook #'doom/reload-font)
-;;(add-hook 'server-after-make-frame-hook #'doom/reload-theme)
 #+end_src
 
 * Keybindings
@@ -143,18 +130,19 @@ Set Hunspell as the primary engine for flyspell and configure LanguageTool for F
        :desc "Open agenda"         "a" #'org-agenda
        :desc "Quick capture"       "c" #'org-capture
        :desc "Start Pomodoro"      "p" #'org-pomodoro
-       :desc "Ollama chat"         "g" #'gptel))
+       :desc "Ollama chat"         "g" #'gptel
+       :desc "Ollama rewrite"      "r" #'gptel-rewrite
+       :desc "MySQL prompt"        "s" #'sql-mysql))
 #+end_src
 
-* Performance tuning (LSP + daemon)
-"Hardware-accelerated" in practice means: native JSON parsing (built into Emacs 27+ if compiled --with-json, which nixpkgs' emacs-pgtk is by default), native-comp doing its job, and not choking lsp-mode's pipe.
+* Performance Tuning (LSP + Daemon)
 #+begin_src emacs-lisp
-(setq read-process-output-max (* 3 1024 1024))   ; 3mb chunks from LSP servers
-(setq gcmh-high-cons-threshold (* 64 1024 1024)) ; raise gcmh's ceiling for LSP sessions
+(setq read-process-output-max (* 3 1024 1024)   ; 3 MB chunks from LSP servers
+      gcmh-high-cons-threshold (* 64 1024 1024)) ; Raise GC ceiling for LSP sessions
 #+end_src
 
-* LSP: clangd (cpp), rust-analyzer (Rust), and nil (Nix)
-Both are resolved from $PATH, so a NixOS systemPackages install (or a per-project flake devShell via direnv) is all that's needed — nothing Nix-specific to configure on the Emacs side.
+* Programming Languages & LSP
+** C/C++ (clangd)
 #+begin_src emacs-lisp
 (after! lsp-mode
   (setq lsp-clients-clangd-executable "clangd"
@@ -166,65 +154,122 @@ Both are resolved from $PATH, so a NixOS systemPackages install (or a per-projec
           "--header-insertion=iwyu"
           "--pch-storage=memory")
 
-        lsp-rust-analyzer-cargo-watch-enable t
-        lsp-rust-analyzer-cargo-load-out-dirs-from-check t
-        lsp-rust-analyzer-proc-macro-enable t
-        lsp-rust-analyzer-display-parameter-hints t
-        lsp-rust-analyzer-display-chaining-hints t
-
         lsp-idle-delay 0.2
         lsp-log-io nil
         lsp-headerline-breadcrumb-enable t))
+#+end_src
+
+** Rust (rust-analyzer)
+#+begin_src emacs-lisp
+(after! lsp-mode
+  (setq lsp-rust-analyzer-cargo-watch-enable t
+        lsp-rust-analyzer-cargo-load-out-dirs-from-check t
+        lsp-rust-analyzer-proc-macro-enable t
+        lsp-rust-analyzer-display-parameter-hints t
+        lsp-rust-analyzer-display-chaining-hints t))
 
 (after! rustic
   (setq rustic-lsp-client 'lsp-mode
         rustic-analyzer-command '("rust-analyzer")))
+#+end_src
 
-;; Nix LSP via `nil` (the actively maintained server)
+** Nix (nil + nixfmt)
+#+begin_src emacs-lisp
 (after! lsp-nix-nil
   (setq lsp-nix-nil-server-path "nil"
-        lsp-nix-nil-formatter '("nixpkgs-fmt")))
+        lsp-nix-nil-formatter '("nixfmt")))
 #+end_src
 
-* Markdown
-This sets the font size for each markdown header level, making it visually appealing and readable.
-
-** Headers
+** JavaScript & Web
+Clean 2-space indentation for JS/HTML/CSS and TypeScript/JavaScript LSP support (=typescript-language-server= from $PATH).
 #+begin_src emacs-lisp
-(custom-set-faces
- '(markdown-header-face ((t (:inherit font-lock-function-name-face :weight bold :family "variable-pitch"))))
- '(markdown-header-face-1 ((t (:inherit markdown-header-face :height 1.6))))
- '(markdown-header-face-2 ((t (:inherit markdown-header-face :height 1.5))))
- '(markdown-header-face-3 ((t (:inherit markdown-header-face :height 1.4))))
- '(markdown-header-face-4 ((t (:inherit markdown-header-face :height 1.3))))
- '(markdown-header-face-5 ((t (:inherit markdown-header-face :height 1.2))))
- '(markdown-header-face-6 ((t (:inherit markdown-header-face :height 1.1)))))
+(setq js-indent-level 2
+      css-indent-offset 2
+      web-mode-markup-indent-offset 2
+      web-mode-css-indent-offset 2
+      web-mode-code-indent-offset 2)
+
+(after! lsp-mode
+  (setq lsp-javascript-display-inlay-hints nil))
 #+end_src
 
-** Toggle Markdown View
-A custom function to toggle between standard 'markdown-mode' and 'markdown-view-mode'. Custom functions begin with 'ix'.
+** Python & Machine Learning
+Works cleanly with per-project Nix =devenv= shells (enable =direnv= in Doom's =init.el= so Emacs picks up your project's Python, PyTorch, and LSP automatically).
+#+begin_src emacs-lisp
+(after! python
+  (setq python-indent-offset 4
+        python-shell-interpreter "python3"))
+#+end_src
+
+** SQL & MySQL (Databases)
+Emacs has built-in MySQL/MariaDB and SQLite REPL support (=M-x sql-mysql= or =SPC o s=).
+- Passing =-t= forces ASCII table borders inside Emacs's =*SQL*= buffer (without it, MySQL strips borders when piped).
+- Disabling line wrapping in =sql-interactive-mode= keeps wide =SELECT *= tables readable.
+- You can also run live MySQL queries inside Org-mode blocks using:
+  =#+begin_src sql :engine mysql :dbhost localhost :dbuser root :database mydb=
 
 #+begin_src emacs-lisp
-(defun ix/toggle-markdown-view-mode ()
-  "Toggle between `markdown-mode' and `markdown-view-mode'."
-  (interactive)
-  (if (eq major-mode 'markdown-view-mode)
-      (markdown-mode)
-    (markdown-view-mode)))
+(after! sql
+  ;; Default dialect for .sql files (change to 'postgres or 'sqlite anytime via `sql-set-product')
+  (sql-set-product 'mysql)
+
+  ;; Force clean ASCII tables & prompt behavior inside Emacs *SQL* buffer
+  (setq sql-mysql-options '("-C" "-t" "-f" "-n"))
+
+  ;; Pre-configured local connections (use `M-x sql-connect' to pick one)
+  (setq sql-connection-alist
+        '((local-mysql
+           (sql-product 'mysql)
+           (sql-server "127.0.0.1")
+           (sql-user "root")
+           (sql-database "school_db")
+           (sql-port 3306))))
+
+  ;; Keep wide query tables on single horizontal lines instead of wrapping
+  (add-hook 'sql-interactive-mode-hook
+            (lambda ()
+              (toggle-truncate-lines 1))))
+
+;; Smart SQL indentation
+(use-package! sql-indent
+  :hook (sql-mode . sqlind-minor-mode))
 #+end_src
 
 * Org Mode & Knowledge Base
-** Basic Settings
+** Org Babel Languages
+Covers Math/ML (=python=, =latex=), Systems (=C=, =shell=, =rust=), Databases (=sql=), Web (=js=), OOP/UML (=java=, =plantuml=), and Scripting (=lua=).
 #+begin_src emacs-lisp
-(setq org-directory "~/documents/org/")
-(setq org-agenda-files (list org-directory))
-(setq org-modern-table-vertical 1)
-(setq org-modern-table t)
+(after! org
+  (org-babel-do-load-languages
+   'org-babel-load-languages
+   (append org-babel-load-languages
+           '((python   . t)
+             (C        . t)
+             (shell    . t)
+             (sql      . t)
+             (js       . t)
+             (java     . t)
+             (rust     . t)
+             (lua      . t)
+             (plantuml . t)
+             (latex    . t))))
+  ;; Don't ask for confirmation every time you press C-c C-c on a code block
+  (setq org-confirm-babel-evaluate nil))
+#+end_src
+
+** Basic Settings & Org Modern
+#+begin_src emacs-lisp
+(setq org-directory "~/documents/org/"
+      org-agenda-files (list org-directory)
+      org-modern-table-vertical 1
+      org-modern-table t
+      org-return-follows-link t)
+
+(add-hook 'org-mode-hook #'org-modern-mode)
 (add-hook 'org-mode-hook #'hl-todo-mode)
 #+end_src
 
 ** Headers
-Sets the font size for each Org header level.
 #+begin_src emacs-lisp
 (custom-theme-set-faces!
   'ember
@@ -236,28 +281,29 @@ Sets the font size for each Org header level.
   '(org-level-3 :inherit outline-3 :height 1.4)
   '(org-level-2 :inherit outline-2 :height 1.5)
   '(org-level-1 :inherit outline-1 :height 1.6)
-  '(org-document-title  :height 1.8 :bold t :underline nil))
+  '(org-document-title :height 1.8 :bold t :underline nil))
 #+end_src
 
-#+RESULTS:
-| doom--customize-themes-h-73 | doom--customize-themes-h-75 |
-
-** Workflow & Capture Templates
+** Workflow, TODOs & Capture Templates
 #+begin_src emacs-lisp
-(setq org-todo-keyword-faces
-      '(("TODO"        . (:foreground "#fb4934" :weight bold))  ; gruvbox red
-        ("NEXT"        . (:foreground "#fabd2f" :weight bold))  ; gruvbox yellow
-        ("IN_PROGRESS" . (:foreground "#83a598" :weight bold))  ; gruvbox blue
-        ("DONE"        . (:foreground "#b8bb26" :weight bold))  ; gruvbox green
-        ("CANCELLED"   . (:foreground "#928374" :weight bold)))) ; gruvbox gray
+(after! org
+  (setq org-todo-keywords
+        '((sequence "TODO(t)" "NEXT(n)" "IN_PROGRESS(i)" "|" "DONE(d)" "CANCELLED(c)")))
 
-(setq org-capture-templates
-      '(("t" "Task" entry (file+headline "inbox.org" "Inbox")
-         "* TODO %?\n%i\n%a" :prepend t)
-        ("n" "Quick note" entry (file+headline "inbox.org" "Notes")
-         "* %?\n%U\n%i" :prepend t)
-        ("j" "Journal" entry (file+olp+datetree "journal.org")
-         "* %U %?\n%i")))
+  (setq org-todo-keyword-faces
+        '(("TODO"        . (:foreground "#fb4934" :weight bold))
+          ("NEXT"        . (:foreground "#fabd2f" :weight bold))
+          ("IN_PROGRESS" . (:foreground "#83a598" :weight bold))
+          ("DONE"        . (:foreground "#b8bb26" :weight bold))
+          ("CANCELLED"   . (:foreground "#928374" :weight bold))))
+
+  (setq org-capture-templates
+        '(("t" "Task" entry (file+headline "inbox.org" "Inbox")
+           "* TODO %?\n%i\n%a" :prepend t)
+          ("n" "Quick note" entry (file+headline "inbox.org" "Notes")
+           "* %?\n%U\n%i" :prepend t)
+          ("j" "Journal" entry (file+olp+datetree "journal.org")
+           "* %U %?\n%i"))))
 #+end_src
 
 ** Org-roam: Zettelkasten Knowledge Base
@@ -278,7 +324,6 @@ Sets the font size for each Org header level.
 #+end_src
 
 ** Citar: Bibliography & Citations
-Integrates Zotero bibliographies directly into Emacs, enabling quick citation insertion, PDF opening, and literature note generation in Org-roam.
 #+begin_src emacs-lisp
 (after! citar
   (setq citar-bibliography '("~/documents/org/references.bib")
@@ -306,39 +351,79 @@ Integrates Zotero bibliographies directly into Emacs, enabling quick citation in
   :init
   (setq org-super-agenda-groups
         '((:name "In progress" :todo "IN_PROGRESS")
-          (:name "Next up" :todo "NEXT")
-          (:name "Overdue" :deadline past)
-          (:name "Due soon" :deadline future)
-          (:name "Tasks" :todo "TODO")))
+          (:name "Next up"     :todo "NEXT")
+          (:name "Overdue"     :deadline past)
+          (:name "Due soon"    :deadline future)
+          (:name "Tasks"       :todo "TODO")))
   :config
   (org-super-agenda-mode))
 #+end_src
 
-** Plantuml Mode
+** PlantUML Mode (UML Diagrams)
 #+begin_src emacs-lisp
 (after! plantuml-mode
   (setq plantuml-default-exec-mode 'executable
-        plantuml-executable-path "plantuml"))
+        plantuml-executable-path "plantuml"
+        org-plantuml-exec-mode 'plantuml))
 #+end_src
 
-* AI pair programming via local Ollama
+* Writing, Markdown & Spellchecking
+** French & English Spellchecking (Hunspell)
+#+begin_src emacs-lisp
+(after! ispell
+  (setq ispell-program-name "hunspell"
+        ispell-dictionary "fr-toutesvariantes,en_US"
+        ispell-local-dictionary-alist
+        '(("fr-toutesvariantes,en_US"
+           "[[:alpha:]]"
+           "[^[:alpha:]]"
+           "[']"
+           nil
+           ("-d" "fr-toutesvariantes,en_US")
+           nil
+           utf-8))))
+#+end_src
+
+** Markdown
+#+begin_src emacs-lisp
+(custom-set-faces!
+  '(markdown-header-face   :inherit font-lock-function-name-face :weight bold :family "variable-pitch")
+  '(markdown-header-face-1 :inherit markdown-header-face :height 1.6)
+  '(markdown-header-face-2 :inherit markdown-header-face :height 1.5)
+  '(markdown-header-face-3 :inherit markdown-header-face :height 1.4)
+  '(markdown-header-face-4 :inherit markdown-header-face :height 1.3)
+  '(markdown-header-face-5 :inherit markdown-header-face :height 1.2)
+  '(markdown-header-face-6 :inherit markdown-header-face :height 1.1))
+
+(defun ix/toggle-markdown-view-mode ()
+  "Toggle between `markdown-mode' and `markdown-view-mode'."
+  (interactive)
+  (if (eq major-mode 'markdown-view-mode)
+      (markdown-mode)
+    (markdown-view-mode)))
+#+end_src
+
+* AI Pair Programming via Local Ollama
+Defaults to =qwen2.5-coder:7b= so it fits completely in 8 GB VRAM for fast responses; switch to =14b= via =M-x gptel-menu= whenever you need heavier reasoning.
 #+begin_src emacs-lisp
 (after! gptel
-  (setq gptel-model 'qwen2.5-coder:14b   ; swap for whatever you've `ollama pull`ed
+  (setq gptel-default-mode 'org-mode
+        gptel-model 'qwen2.5-coder:7b
         gptel-backend
         (gptel-make-ollama "Ollama"
           :host "localhost:11434"
           :stream t
-          :models '(qwen2.5-coder:14b llama3.2:latest deepseek-coder-v2:latest))))
+          :models '(qwen2.5-coder:7b
+                    qwen2.5-coder:14b
+                    llama3.2:latest
+                    deepseek-coder-v2:latest))))
 #+end_src
 
 * Dired File Manager
-Dired with visual grouping and automatic buffer cleanup.
 #+begin_src emacs-lisp
 (after! dired
   ;; Group directories first and use human-readable sizes
-  (setq dired-listing-switches "-agho --group-directories-first")
-
-  ;; Prevent Dired from spawning a new buffer for every visited dir
-  (setq dired-kill-when-opening-new-dired-buffer t))
+  (setq dired-listing-switches "-agho --group-directories-first"
+        ;; Prevent Dired from spawning a new buffer for every visited directory
+        dired-kill-when-opening-new-dired-buffer t))
 #+end_src

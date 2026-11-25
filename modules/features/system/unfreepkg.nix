@@ -32,6 +32,7 @@
           "stirling-pdf-desktop"
           "libnvvm"
           "cccl"
+          "zsh-abbr"
 
           # --- Hardware Firmware (Required if enabling these chips) ---
           "broadcom-bt-firmware"

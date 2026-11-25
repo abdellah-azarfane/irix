@@ -60,29 +60,25 @@
     du1 = "du -h --max-depth=1";
   };
 
-  mkFishShellInitLib = { pkgs, lib }: ''
-    set fish_greeting
-    fish_vi_key_bindings
+  mkZshShellInitLib = { pkgs, lib }: ''
+    HISTFILE="$HOME/.local/share/zsh/zsh_history"
+    MCFLY_HISTFILE="$HOME/.local/share/mcfly/history.db"
+    HISTSIZE=10000
+    SAVEHIST=10000
 
-    ${lib.getExe pkgs.zoxide} init fish | source
+    eval "$(${lib.getExe pkgs.zoxide} init zsh)"
 
-    function lf --wraps="lf" --description="lf - Terminal file manager (changing directory on exit)"
-        cd "$(command lf -print-last-dir $argv)"
-    end
+    lf() { cd "$(command lf -print-last-dir "$@")"; }
 
-    if type -q direnv
-        direnv hook fish | source
-    end
+    eval "$(direnv hook zsh)"
 
-    function fish_prompt
-        string join "" -- (set_color red) "[" (set_color yellow) $USER (set_color green) "@" (set_color blue) $hostname (set_color magenta) " " $(prompt_pwd) (set_color red) "]" (set_color normal) "\$ "
-    end
+    bindkey -v
   '';
 in
 {
   flake.lib = {
     mkShellAliases = mkShellAliasesLib;
-    mkFishShellInit = mkFishShellInitLib;
+    mkZshShellInit = mkZshShellInitLib;
   };
 
   flake.nixosModules.shell-common = { pkgs, config, ... }: let

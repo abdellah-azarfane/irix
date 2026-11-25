@@ -15,6 +15,7 @@
         backups = "${homeDir}/backups";
         data = dataDir;
         dev = devDir;
+        wallpapers = "${homeDir}/wallpapers";
         documents = docsDir;
         downloads = "${homeDir}/downloads";
         pendings = "${homeDir}/pendings";
@@ -51,7 +52,7 @@
 
         pictures = "${docsDir}/pictures";
         screenshots = "${docsDir}/pictures/screenshots";
-        wallpapers = "${docsDir}/pictures/wallpapers";
+
       };
 
       # 4. Répertoires XDG & Binaires locaux
@@ -65,7 +66,7 @@
         userBinUtils = "${homeDir}/.local/bin/utils";
       };
 
-      fishHistoryFile = "${xdgDirs.dataHome}/fish/fish_history";
+      zshHistoryFile = "${xdgDirs.dataHome}/zsh/zsh_history";
       mcflyHistoryDb = "${xdgDirs.dataHome}/mcfly/history.db";
 
       # Liste automatique de tous les dossiers à générer par systemd-tmpfiles
@@ -108,6 +109,7 @@
           HOME_DOCS = dirs.documents;
           HOME_DOWNLOADS = dirs.downloads;
           HOME_BACKUPS = dirs.backups;
+          HOME_WALLPAPERS = dirs.wallpapers;
 
           # Ingénierie & IA (Navigation rapide CLI / Scripts)
           IRIX = devDirs.irix;
@@ -138,7 +140,6 @@
           HOME_PROFESSIONAL = docDirs.professional;
           HOME_PICTURES = docDirs.pictures;
           HOME_SCREENSHOTS = docDirs.screenshots;
-          HOME_WALLPAPERS = docDirs.wallpapers;
 
           # Standards XDG
           XDG_BIN_HOME = xdgDirs.binHome;
@@ -151,7 +152,7 @@
           USERBIN_UTILS = xdgDirs.userBinUtils;
 
           # Historiques & Outils de dev
-          HISTFILE = fishHistoryFile;
+          HISTFILE = zshHistoryFile;
           MCFLY_HISTFILE = mcflyHistoryDb;
           NODE_REPL_HISTORY = "${xdgDirs.cacheHome}/node/.node_repl_history";
           PYTHON_HISTORY = "${xdgDirs.cacheHome}/python/.python_history";
@@ -169,8 +170,8 @@
 
         # Création déclarative et automatique de toute l'arborescence
         systemd.user.tmpfiles.rules = (map (dir: "d ${dir} 0755 - - -") allManagedDirs) ++ [
-          "d ${xdgDirs.dataHome}/fish 0700 - - -"
-          "f ${fishHistoryFile} 0600 - - -"
+          "d ${xdgDirs.dataHome}/zsh 0700 - - -"
+          "f ${zshHistoryFile} 0600 - - -"
           "d ${xdgDirs.dataHome}/mcfly 0700 - - -"
           "d ${xdgDirs.cacheHome}/python/pycache 0755 - - -"
         ];

@@ -11,8 +11,8 @@
 
     # darwin.url = "github:nix-darwin/nix-darwin";
 
-    nixos-hardware.url = "github:nixos/nixos-hardware";
     flake-parts.url = "github:hercules-ci/flake-parts";
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
     import-tree.url = "github:denful/import-tree";
     flake-file.url = "github:denful/flake-file";
