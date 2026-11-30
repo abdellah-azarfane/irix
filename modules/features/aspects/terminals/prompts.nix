@@ -8,31 +8,37 @@
     let
       c = {
         # Normal (Mapped to Base16 Standard)
-        color0 = "color0";
-        color1 = "color1";
-        color2 = "color2";
-        color3 = "color3";
-        color4 = "color4";
-        color5 = "color5";
-        color6 = "color6";
-        color7 = "color7";
+        # These are real ANSI indices (0-15), not palette names, so
+        # starship resolves them against the terminal's *live* colorN
+        # slots -- the same slots wallust rewrites in kitty.conf. A
+        # style like "color8" isn't a value starship understands; it
+        # silently drops it and you get the terminal's default
+        # (unstyled, non-updating) text instead.
+        color0 = "0";
+        color1 = "1";
+        color2 = "2";
+        color3 = "3";
+        color4 = "4";
+        color5 = "5";
+        color6 = "6";
+        color7 = "7";
 
         # Bright
-        color8 = "color8";
-        color9 = "color9";
-        color10 = "color10";
-        color11 = "color11";
-        color12 = "color12";
-        color13 = "color13";
-        color14 = "color14";
-        color15 = "color15";
+        color8 = "8";
+        color9 = "9";
+        color10 = "10";
+        color11 = "11";
+        color12 = "12";
+        color13 = "13";
+        color14 = "14";
+        color15 = "15";
 
         # Extended (Mapped back into the standard 16 slots)
-        color16 = "color3"; # Fallback for base09 (Orange/Yellow)
-        color17 = "color5"; # Fallback for base0F (Brown/Magenta)
-        color18 = "color8"; # Fallback for base01 (Dark Grey)
-        color19 = "color8"; # Fallback for base02
-        color20 = "color7"; # Fallback for base04 (Dark Foreground)
+        color16 = "3"; # Fallback for base09 (Orange/Yellow)
+        color17 = "5"; # Fallback for base0F (Brown/Magenta)
+        color18 = "8"; # Fallback for base01 (Dark Grey)
+        color19 = "8"; # Fallback for base02
+        color20 = "7"; # Fallback for base04 (Dark Foreground)
       };
 
       i = {
@@ -100,7 +106,10 @@
 
             cmd_duration = {
               format = "⑄ [$duration]($style) ";
-              style = "${c.color8}"; # Replaced hardcoded #928A7C
+              # Was color8 (bright-black / dim grey) -- same slot cmd_duration
+              # used to be nearly invisible on. Bright yellow reads clearly
+              # without being the dominant color on the line.
+              style = "${c.color11}";
             };
 
             directory = {

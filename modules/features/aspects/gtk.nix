@@ -72,6 +72,18 @@
         # Qt theming (qt5ct/qt6ct color schemes)
         home.file.".local/share/icons/Papirus-Dark".source =
           "${icon-theme-package}/share/icons/Papirus-Dark";
+
+        # Qt6ct icon theme for Qt/KDE apps (fixes missing icons in Dolphin etc.)
+        xdg.configFile."qt6ct/qt6ct.conf".text = ''
+          [Appearance]
+          icon_theme=Papirus-Dark
+        '';
+
+        # KDE icon theme preference (Dolphin icons)
+        xdg.configFile."kdeglobals".text = ''
+          [Icons]
+          Theme=Papirus-Dark
+        '';
       };
     };
 }

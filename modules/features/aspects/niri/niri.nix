@@ -95,10 +95,6 @@
               matches = [ { namespace = "^wallpaper$"; } ];
               place-within-backdrop = true;
             }
-            {
-              matches = [ { namespace = "^mandara-(wallpaper|desktop)$"; } ];
-              place-within-backdrop = true;
-            }
           ];
 
           window-rules = [
@@ -107,10 +103,14 @@
               geometry-corner-radius = 20;
               clip-to-geometry = true;
             }
-            # Semi-transparent Dolphin window (~75% opacity)
+            # Semi-transparent Dolphin window (~75% opacity) with blur
+            # background so transparency/blur renders correctly
             {
               matches = [ { app-id = "org.kde.dolphin"; } ];
               opacity = 0.75;
+              background-effect = {
+                blur = true;
+              };
             }
             {
               matches = [ { app-id = "dev.zed.Zed"; } ];

@@ -34,7 +34,7 @@
         flatpak = true;
         openrgb = true;
         asusd = true;
-        ollama = true;
+        ollama = false;
       };
 
       # Keep disk swap for hibernation, and use zram as a fast compression tier.

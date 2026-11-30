@@ -33,6 +33,8 @@
           "libnvvm"
           "cccl"
           "zsh-abbr"
+          # ------ Copilot ------
+          "copilot-language-server"
 
           # --- Hardware Firmware (Required if enabling these chips) ---
           "broadcom-bt-firmware"

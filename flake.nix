@@ -6,7 +6,7 @@
     mandara.url = "github:theHamdiz/mandara";
     mandara.inputs.nixpkgs.follows = "nixpkgs";
 
-    my-emacs.url = "path:./emaxy";
+    my-emacs.url = "path:/home/abosafiya/dev/emaxy";
     my-neovim.url = "path:./neovim";
 
     # darwin.url = "github:nix-darwin/nix-darwin";
@@ -16,6 +16,11 @@
 
     import-tree.url = "github:denful/import-tree";
     flake-file.url = "github:denful/flake-file";
+
+    nix-craftapps = {
+      url = "github:olafkfreund/nix-craftapps";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";

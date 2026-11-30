@@ -11,10 +11,12 @@
         self.nixosModules.terminals
         self.nixosModules.monitoring
         self.nixosModules.browsers
+        self.nixosModules.gaming
         self.nixosModules.docs
         self.nixosModules.networks
         self.nixosModules.wallust
         self.nixosModules.mandara
+        self.nixosModules.ml
         self.nixosModules.office
         self.nixosModules.productivity
       ];
