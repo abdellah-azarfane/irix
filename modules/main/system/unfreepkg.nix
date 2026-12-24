@@ -18,12 +18,14 @@
           "cuda_cccl"
           "cuda_crt"
           "libcublas"
+          "cuda_nvml_dev"
 
           # --- Utilities ---
           "rar"
           "winbox"
           "steam-unwrapped"
           "steam"
+          "epic-games-launcher"
           "symbola"
           "staruml"
           "lsfg-vk"

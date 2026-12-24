@@ -3,9 +3,8 @@
     { ... }:
     {
       imports = [
-  #      self.nixosModules.hermes # just ew for now
-        self.nixosModules.opencode
         self.nixosModules.copilot
+        self.nixosModules.t3
       ];
-   };
+    };
 }

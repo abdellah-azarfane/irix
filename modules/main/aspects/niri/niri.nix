@@ -95,12 +95,18 @@
               matches = [ { namespace = "^wallpaper$"; } ];
               place-within-backdrop = true;
             }
+            {
+              matches = [
+                { namespace = "^mandara-(wallpaper|desktop)$"; }
+              ];
+              place-within-backdrop = true;
+            }
           ];
 
           window-rules = [
             # Rounded corners for shell windows
             {
-              geometry-corner-radius = 20;
+              geometry-corner-radius = 10;
               clip-to-geometry = true;
             }
             # Semi-transparent Dolphin window (~75% opacity) with blur
@@ -145,7 +151,7 @@
           # Layout
           # ============================================================================
           layout = {
-            gaps = 5;
+            gaps = 3;
             shadow = {
               softness = 10;
               spread = 5;

@@ -6,6 +6,8 @@
     mandara.url = "github:theHamdiz/mandara";
     mandara.inputs.nixpkgs.follows = "nixpkgs";
 
+    dbdelve.url = "github:ShayanAbbas1/dbdelve";
+
     my-emacs.url = "path:/home/abosafiya/dev/emaxy";
     my-neovim.url = "path:./neovim";
 

@@ -103,6 +103,10 @@
           "org.freedesktop.impl.portal.Screenshot" = [ "gnome" ];
         };
       };
+     environment.variables.PKG_CONFIG_PATH = lib.concatStringsSep ":" [
+      "/run/current-system/sw/lib/pkgconfig"
+      "/etc/profiles/per-user/abosafiya/lib/pkgconfig"
+     ];
 
       environment.systemPackages =
         (with pkgs; [
@@ -123,6 +127,8 @@
           # --- Core System Utilities ---
           coreutils # Basic GNU tools
           util-linux # Includes lscpu
+          pkg-config
+          enchant.dev
 
           # --- Version Control ---
           hwinfo # Hardware detection tool from openSUSE

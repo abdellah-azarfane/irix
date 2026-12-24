@@ -34,7 +34,7 @@
         flatpak = true;
         openrgb = true;
         asusd = true;
-        ollama = false;
+        ollama = true;
       };
 
       # Keep disk swap for hibernation, and use zram as a fast compression tier.
@@ -45,7 +45,7 @@
       };
       boot.resumeDevice = "/dev/nvme0n1p2";
       home-manager.users.${config.preferences.user.name} = {
-        home.stateVersion = "26.11";
+        home.stateVersion = "27.05";
       };
     };
 }

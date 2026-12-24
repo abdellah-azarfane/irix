@@ -14,6 +14,8 @@
         winbox
         winboat
         remmina
+        devenv
+
         # Supports both 32-bit and 64-bit Windows apps (WoW64)
         wineWow64Packages.waylandFull
 

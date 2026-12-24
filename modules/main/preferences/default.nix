@@ -11,7 +11,7 @@
       preferences = {
         user.name = "abosafiya";
         apps = {
-          browser = "zen-beta";
+          browser = "helium";
           editor = "emacsclient -c -a \"\" %s";
           terminal = "kitty";
           imageViewer = "imv";

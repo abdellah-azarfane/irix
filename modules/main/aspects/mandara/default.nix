@@ -33,19 +33,18 @@
           inputs.mandara.homeManagerModules.default
         ];
 
+        # Keep the hook script as a real file and reference it from config.
+        xdg.configFile."mandara/hooks/wallpaper-changed.sh" = {
+          executable = true;
+          text = builtins.readFile ./wallpaper-changed.sh;
+        };
+
         programs.mandara = {
+          # enable = true;
           package = mandaraPackage;
-          settings = {
-            hooks = {
-              enabled = true;
-              rules = [
-                {
-                  event = "wallpaper-changed";
-                  command = ''sh -c 'wallust run "$MANDARA_WALLPAPER"' '';
-                }
-              ];
-            };
-          };
+          # Mirror of the live Studio config (~/.config/mandara/config.toml),
+          # so rebuilds keep your customizations.
+          #  settings = builtins.fromTOML (builtins.readFile ./config.toml);
         };
       };
     };
