@@ -42,8 +42,8 @@
           duckdb # Embeddable SQL OLAP database (required for yazi duckdb plugin)
           kdePackages.qtsvg
           kdePackages.qtwayland
-          kdePackages.dolphin
           thunar
+          tumbler
           thunar-volman
           thunar-archive-plugin
           glow # Markdown renderer
