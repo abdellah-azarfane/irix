@@ -6,7 +6,7 @@
       obsBase =
         pkgs.wrapOBS.override
           {
-            obs-studio = pkgs.obs-studio.override { cudaSupport = true; };
+            obs-studio = pkgs.obs-studio
           }
           {
             plugins = with pkgs.obs-studio-plugins; [
