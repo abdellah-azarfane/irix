@@ -37,8 +37,7 @@ Personal NixOS flake for my ASUS TUF Gaming F17 (2023) laptop (`x86_64-linux`).
 │   │   └── wrappedPrograms/  # wrapped package exports (nh/jj/lf/...)
 │   └── parts.nix             # flake-parts helpers/options (mkNixos, exports)
 ├── neovim/                   # local neovim flake input
-├── secrets/                  # sops secrets
-└── nixos-maintenance-prompt.md
+└── secrets/                  # sops secrets
 ```
 
 ## Common commands
