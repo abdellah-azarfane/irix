@@ -35,3 +35,8 @@ emacs-module/config/.lsp-session
 # Result symlinks from nix build
 result
 result-*
+
+# Local scratch / editor junk
+.DS_Store
+*.swp
+*.swo

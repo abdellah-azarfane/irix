@@ -20,7 +20,6 @@
       environment.systemPackages = with pkgs; [
         steam-run
         heroic
-        #        epic-games-launcher
       ];
     };
 }
