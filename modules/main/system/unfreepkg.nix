@@ -1,59 +1,49 @@
 {
-  flake.nixosModules.unfree = { lib, config, ... }: {
+  flake.nixosModules.unfree =
+    { lib, ... }:
+    {
 
-    nixpkgs.config = {
-      # Only allow specific unfree packages
-      allowUnfreePredicate =
-        pkg:
-        builtins.elem (lib.getName pkg) [
+      nixpkgs.config = {
+        # Only allow specific unfree packages (by pname/lib.getName).
+        allowUnfreePredicate =
+          pkg:
+          builtins.elem (lib.getName pkg) [
 
-          # --- Core System & Drivers ---
-          "nvidia-x11"
-          "nvidia-settings"
+            # --- Core system / GPU drivers (NVIDIA) ---
+            "nvidia-x11" # NVIDIA driver (hardware.nvidia.package)
+            "nvidia-settings" # NVIDIA settings app (hardware.nvidia.nvidiaSettings)
 
-          # Required strictly because of native services.ollama.acceleration = "cuda";
-          "cuda_cudart"
-          "cuda_nvcc"
-          "cuda_nvrtc"
-          "cuda_cccl"
-          "cuda_crt"
-          "libcublas"
-          "cuda_nvml_dev"
+            # --- CUDA (required for services.ollama acceleration = "cuda" / ollama-cuda) ---
+            "cuda_cudart"
+            "cuda_nvcc"
+            "cuda_nvrtc"
+            "cuda_crt"
+            "libcublas"
+            "cuda_nvml_dev"
+            "libnvvm"
+            "cccl"
 
-          # --- Utilities ---
-          "rar"
-          "winbox"
-          "steam-unwrapped"
-          "steam"
-          "epic-games-launcher"
-          "symbola"
-          "staruml"
-          "lsfg-vk"
-          "lsfg-vk-ui"
-          "antigravity-ide"
-          "stirling-pdf-desktop"
-          "libnvvm"
-          "cccl"
-          "zsh-abbr"
+            # --- Desktop/apps (actually used in config) ---
+            "rar" # archive support (files/search)
+            "winbox" # MikroTik Winbox (development/virtua)
+            "steam-unwrapped" # Steam runtime (gaming)
+            "steam" # Steam client (gaming)
+            "stirling-pdf-desktop" # PDF tool (docs)
+            "zsh-abbr" # zsh abbreviation plugin (terminals/zsh)
+            "copilot-language-server" # Copilot LSP (development/ml/copilot)
+            "antigravity-cli" # Antigravity CLI (development/ml/t3)
+            "muse-code" # Muse Code (development/ml/t3)
 
-          # ------ AI ------
-          "copilot-language-server"
-          "antigravity-cli"
-          "muse-code"
+            # --- Hardware firmware (kept; enable only when matching hardware is used) ---
+            "broadcom-bt-firmware"
+            "b43-firmware"
+            "xone-dongle-firmware"
+            "facetimehd-calibration"
+            "facetimehd-firmware"
+          ];
 
-          # --- Hardware Firmware (Required if enabling these chips) ---
-          "broadcom-bt-firmware"
-          "b43-firmware"
-          "xone-dongle-firmware"
-          "facetimehd-calibration"
-          "facetimehd-firmware"
-        ];
-
-      permittedInsecurePackages = [
-        "electron-40.10.5"
-        "pnpm-10.34.0"
-        "pnpm-10.29.2"
-      ];
+        # No permitted insecure packages currently required.
+        permittedInsecurePackages = [ ];
+      };
     };
-  };
 }
