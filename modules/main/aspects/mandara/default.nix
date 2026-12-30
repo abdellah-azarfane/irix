@@ -8,7 +8,7 @@
     }:
     let
       user = config.preferences.user.name;
-      mandaraPackage = inputs.mandara.packages.${pkgs.system}.default;
+      mandaraPackage = inputs.mandara.packages.${pkgs.stdenv.hostPlatform.system}.default;
       wallustPackage = config.home-manager.users.${user}.programs.wallust.package;
     in
     {

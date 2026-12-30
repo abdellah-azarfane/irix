@@ -13,7 +13,7 @@
 
       environment.systemPackages = [
         pkgs.neovide
-        inputs.my-neovim.packages.${pkgs.system}.default
+        inputs.my-neovim.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
     };
 }
