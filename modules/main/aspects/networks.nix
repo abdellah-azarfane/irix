@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.networks = { pkgs, config, ...}: {
+  flake.nixosModules.networks = { pkgs, config, ... }: {
     environment.systemPackages = with pkgs; [
       # --- Network Packages ---
       networkmanager # Network configuration & management CLI tool
@@ -14,7 +14,7 @@
       xh # A better curl
       acpi # Battery/temperature info\
       doggo # Command line dns client
-     # termshark # Terminal UI for tshark/Wireshark
+      # termshark # Terminal UI for tshark/Wireshark
       trippy # Network diagnostic tool like mtr with TUI
       xev
       # --- openssl ---
@@ -24,9 +24,9 @@
       pass
       gnupg
       age
-      proton-vpn
+      #      proton-vpn
       # --- Bitwarden ---
       bitwarden-cli
-      ];
-    };
-  }
+    ];
+  };
+}

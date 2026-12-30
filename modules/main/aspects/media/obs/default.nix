@@ -3,20 +3,15 @@
     { pkgs, inputs, ... }:
 
     let
-      obsBase =
-        pkgs.wrapOBS.override
-          {
-            obs-studio = pkgs.obs-studio
-          }
-          {
-            plugins = with pkgs.obs-studio-plugins; [
-              obs-pipewire-audio-capture # For PipeWire audio capture
-              obs-vkcapture # For Vulkan screen capture
-              obs-multi-rtmp # For multi RTMP output
-              obs-backgroundremoval # For background removal
-              #              obs-move-transition # For move transition
-            ];
-          };
+      obsBase = pkgs.wrapOBS {
+        plugins = with pkgs.obs-studio-plugins; [
+          obs-pipewire-audio-capture # For PipeWire audio capture
+          obs-vkcapture # For Vulkan screen capture
+          obs-multi-rtmp # For multi RTMP output
+          obs-backgroundremoval # For background removal
+          # obs-move-transition # For move transition
+        ];
+      };
 
       obsWrapped = inputs.wrapper-modules.lib.wrapPackage {
         inherit pkgs;

@@ -35,8 +35,11 @@
           "libnvvm"
           "cccl"
           "zsh-abbr"
-          # ------ Copilot ------
+
+          # ------ AI ------
           "copilot-language-server"
+          "antigravity-cli"
+          "muse-code"
 
           # --- Hardware Firmware (Required if enabling these chips) ---
           "broadcom-bt-firmware"

@@ -19,6 +19,7 @@
         self.nixosModules.ml
         self.nixosModules.office
         self.nixosModules.productivity
+        self.nixosModules.fonts
       ];
 
       programs.niri = {
@@ -31,40 +32,7 @@
         pkgs.bibata-cursors
       ];
 
-      fonts.packages = with pkgs; [
-        # --- UI & Reading Fonts ---
-        inter
-        merriweather # A highly legible, beautiful serif for academic reading/PDFs
-        # Best for arabic support
-        ibm-plex
-        amiri
-        kawkab-mono-font
-
-        # --- Code & Terminal Fonts ---
-        nerd-fonts.jetbrains-mono
-        julia-mono # Flawless rendering for pure mathematics and informatics notation
-
-        # --- Fallbacks & Compatibility ---
-        symbola
-        liberation_ttf
-      ];
-
-      fonts.fontconfig.defaultFonts = {
-        serif = [
-          "Merriweather"
-          "Amiri"
-          "Liberation Serif"
-        ];
-        sansSerif = [
-          "Inter"
-          "IBM Plex Sans Arabic"
-          "Liberation Sans"
-        ];
-        monospace = [
-          "JetBrainsMono Nerd Font"
-          "JuliaMono"
-          "Kawkab Mono"
-        ];
-      };
+      # Font packages + fontconfig.defaultFonts now live in fonts.nix
+      # (self.nixosModules.fonts, imported above).
     };
 }

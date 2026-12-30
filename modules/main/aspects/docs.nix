@@ -9,7 +9,6 @@
         # --- PDF & Research Workhorses ---
         zathura # The ultimate minimalist PDF viewer
         pandoc
-        # zotero
         stirling-pdf-desktop
 
         # --- CLI PDF Tools ---

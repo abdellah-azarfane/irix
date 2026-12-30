@@ -103,10 +103,19 @@
           "org.freedesktop.impl.portal.Screenshot" = [ "gnome" ];
         };
       };
-     environment.variables.PKG_CONFIG_PATH = lib.concatStringsSep ":" [
-      "/run/current-system/sw/lib/pkgconfig"
-      "/etc/profiles/per-user/abosafiya/lib/pkgconfig"
-     ];
+      environment.variables.PKG_CONFIG_PATH = lib.concatStringsSep ":" [
+        "/run/current-system/sw/lib/pkgconfig"
+        "/etc/profiles/per-user/abosafiya/lib/pkgconfig"
+      ];
+      nixpkgs.overlays = [
+        (final: prev: {
+          nix-du = prev.nix-du.overrideAttrs (old: {
+            # Test suite shells out to nix-store/nix, which don't exist
+            # in the build sandbox → all 15 tests fail. Not a real bug.
+            doCheck = false;
+          });
+        })
+      ];
 
       environment.systemPackages =
         (with pkgs; [
@@ -116,7 +125,7 @@
           statix # Nix linter
           manix # Nix manual in the terminal
           nix-inspect
-          nix-du # Disk usage analyzer for nix store
+          #    nix-du # Disk usage analyzer for nix store
           nix-melt # Ranger-like flake.lock viewer
           nix-output-monitor # Better nix build output
           nix-prefetch-github # Prefetch sources from github. Useful for computing commit hashes.
