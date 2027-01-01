@@ -9,6 +9,14 @@
       ncspot
       easyeffects
       crosspipe
+
+      # --- Audio Control & Server ---
+      alsa-utils # ALSA utilities
+      pamixer # Pulseaudio command line mixer
+      pavucontrol # GUI audio control
+      playerctl # Media player control
+      wireplumber # Session manager for pipewire
+      pipewire.jack # pw-jack JACK wrapper for PipeWire (from the pipewire `jack` output)
     ];
 
     services.mpd = {

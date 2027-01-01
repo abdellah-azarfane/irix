@@ -27,16 +27,9 @@
     in
     {
     home-manager.users.${user} = {
-      home.packages =
-        (with pkgs; [
-          random-fastfetch # fastfetch with custom script
-          cowsay # Generate ASCII pictures using a cow
-          cmatrix # We all know what this is
-          cbonsai
-          ascii # Interactive ASCII name and symbol chart
-          trash-cli # Interact with trashcan
-        ])
-        ++ lib.optionals (pkgs.stdenv.hostPlatform.isx86) [ pkgs.vial ];
+      home.packages = with pkgs; [
+        random-fastfetch # fastfetch with custom script
+      ];
       xdg.configFile."fastfetch/config.jsonc" = {
         source = ../fastfetch/config.jsonc;
         force = true;

@@ -27,11 +27,6 @@
         package = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.niri;
       };
 
-      environment.systemPackages = [
-        pkgs.xwayland-satellite
-        pkgs.bibata-cursors
-      ];
-
       # Font packages + fontconfig.defaultFonts now live in fonts.nix
       # (self.nixosModules.fonts, imported above).
     };

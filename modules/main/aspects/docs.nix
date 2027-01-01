@@ -20,9 +20,18 @@
         hunspellDicts.en-us
         hunspellDicts.fr-any
         languagetool
+
+        # --- OCR & Spell Checking ---
+        tesseract # OCR Engine
+        enchant.dev
+        ispell # Interactive spell checker (used by Doom Emacs)
       ];
 
       home-manager.users.${user} = {
+        home.packages = with pkgs; [
+          glow # Markdown renderer
+        ];
+
         xdg.configFile."zathura/zathurarc".text =
           let
             options = {

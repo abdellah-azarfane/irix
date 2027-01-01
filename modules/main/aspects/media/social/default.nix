@@ -5,6 +5,7 @@
         weechat
         vesktop
         aerc
+        thunderbird
       ];
     };
 }

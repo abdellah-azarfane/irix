@@ -81,7 +81,7 @@ in
     mkZshShellInit = mkZshShellInitLib;
   };
 
-  flake.nixosModules.shell-common = { pkgs, config, ... }: let
+  flake.nixosModules.shell-common = { pkgs, config, lib, ... }: let
     user = config.preferences.user.name;
     selfpkgs = self.packages.${pkgs.stdenv.hostPlatform.system};
     myAliases = mkShellAliasesLib { inherit pkgs lib; };
@@ -102,10 +102,14 @@ in
         };
       };
 
-      home.packages = with pkgs; [
+      home.packages = (with pkgs; [
         carapace-bridge
         vivid  # Used for LS_COLORS
-      ];
+        cowsay # Generate ASCII pictures using a cow
+        cmatrix # We all know what this is
+        cbonsai
+        ascii # Interactive ASCII name and symbol chart
+      ]) ++ lib.optionals (pkgs.stdenv.hostPlatform.isx86) [ pkgs.vial ];
     };
   };
 }

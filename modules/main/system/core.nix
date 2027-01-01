@@ -119,30 +119,14 @@
 
       environment.systemPackages =
         (with pkgs; [
-          # --- Nix --
-          nixd # Nix language server (newer)
-          nixfmt # Official formatter
-          statix # Nix linter
-          manix # Nix manual in the terminal
-          nix-inspect
-          #    nix-du # Disk usage analyzer for nix store
-          nix-melt # Ranger-like flake.lock viewer
-          nix-output-monitor # Better nix build output
-          nix-prefetch-github # Prefetch sources from github. Useful for computing commit hashes.
-          nix-search # Search nix packages
-          nix-tree # Explore nix store
-          nix-update # Update nix package versions
-
           # --- Core System Utilities ---
           coreutils # Basic GNU tools
           util-linux # Includes lscpu
           pkg-config
-          enchant.dev
-
-          # --- Version Control ---
-          hwinfo # Hardware detection tool from openSUSE
+          binutils # Tools for manipulating binaries
 
           # --- Hardware Information Tools ---
+          hwinfo # Hardware detection tool from openSUSE
           dmidecode # System hardware details
           inxi # My swiss army knife
           lshw # List hardware
@@ -153,15 +137,27 @@
           usbutils # lsusb
           evtest # Live-test keyboards
           libinput # Handle inputs in Wayland
+          acpi # Battery/temperature info\
+          xev
+          piper
 
-          # --- Audio Tools ---
-          alsa-utils # ALSA utilities
-
-          # --- Hardware Testing ---
-          stress # Perform stress tests on CPU
+          # --- Display, Wayland & Clipboard Utilities ---
+          xwayland-satellite
+          brightnessctl # Read & control device brightness
+          wdisplays # GUI for exploring and setting monitor options
+          wlsunset # Gamma & temperature set for wayland supporting wlr-gamma-control-unstable-v1
+          grim # Screenshot utility for Wayland
+          satty
+          slurp # Interactive area selection
+          wl-clipboard # Wayland clipboard utilities
+          gvfs
         ])
         ++ lib.optionals (pkgs.stdenv.hostPlatform.system == "x86_64-linux") [
           pkgs.bs-manager
         ];
+
+      home-manager.users.${config.preferences.user.name} = {
+        home.packages = [ pkgs.desktop-file-utils ]; # Command line utilities for working with .desktop files
+      };
     };
 }

@@ -19,6 +19,16 @@
       ];
 
       home-manager.users.${user} = {
+        home.packages = with pkgs; [
+          # --- visuals ---
+          librsvg # Small library to render SVG images to Cairo surfaces
+          ffmpegthumbnailer # For video previews
+          ffmpeg-full # For video previews
+          imagemagick # Image manipulation toolkit
+          libwebp # Tools for WebP images
+          ueberzugpp # Write images on terminal on wayland (kitty, etc)
+        ];
+
         xdg.configFile = {
           "imv/config".source = ./imv/config;
         };

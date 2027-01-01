@@ -9,6 +9,10 @@
 
     imports = [ self.nixosModules.info ];
 
+    environment.systemPackages = with pkgs; [
+      stress # Perform stress tests on CPU
+    ];
+
     home-manager.users.${user} = {
       home.packages = with pkgs; [
 
@@ -21,14 +25,6 @@
         lnav # Logfile navigator
         pv # Monitor progress using bars
         ts # Task spooler
-
-        # --- visuals ---
-        librsvg # Small library to render SVG images to Cairo surfaces
-        ffmpegthumbnailer # For video previews
-        ffmpeg-full # For video previews
-        imagemagick # Image manipulation toolkit
-        libwebp # Tools for WebP images
-        ueberzugpp # Write images on terminal on wayland (kitty, etc)
       ];
 
       programs.btop = {

@@ -7,6 +7,8 @@
         marksman
         typst # Replaces LaTeX
         tinymist # Typst LSP
+        tectonic
+        typstyle
       ];
     };
   };

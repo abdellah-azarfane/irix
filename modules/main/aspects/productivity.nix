@@ -6,7 +6,6 @@
       codeblocksFull
       gnuplot
       calcure
-      thunderbird
       drawio
       #      taskwarrior3
       pomodoro

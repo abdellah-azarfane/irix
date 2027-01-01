@@ -193,43 +193,6 @@
             isSystem = false;
           };
         };
-
-        environment.systemPackages = with pkgs; [
-          # --- System Packages ---
-          brightnessctl # Read & control device brightness
-          wdisplays # GUI for exploring and setting monitor options
-          wlsunset # Gamma & temperature set for wayland supporting wlr-gamma-control-unstable-v1
-          pamixer # Pulseaudio command line mixer
-          pavucontrol # GUI audio control
-          playerctl # Media player control
-          wireplumber # Session manager for pipewire
-          pipewire.jack # pw-jack JACK wrapper for PipeWire (from the pipewire `jack` output)
-
-          # --- Screenshot And Image Tools ---
-
-          grim # Screenshot utility for Wayland
-          satty
-          slurp # Interactive area selection
-          tesseract # OCR Engine
-
-          # --- Clipboard Utilities ---
-          wl-clipboard # Wayland clipboard utilities
-          gvfs
-
-          # --- Utils ---
-          comma # Runs programs without installing them
-          piper
-
-          # --- Documentation ---
-          tealdeer # Alternative fast Rust client
-
-          # --- Misc ---
-          binutils # Tools for manipulating binaries
-          presenterm # Terminal based slideshow tool
-          hstr # Shell history suggest box (bound to <C-H> on Shell)
-          ispell # Interactive spell checker (used by Doom Emacs)
-
-        ];
       };
     };
 }

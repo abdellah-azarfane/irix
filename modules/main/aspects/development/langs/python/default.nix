@@ -5,6 +5,7 @@
         # --- Python (Editor Support Only - Runtimes go in project flakes) ---
         pyright
         ruff
+        python3Packages.jupytext
       ];
     };
   };

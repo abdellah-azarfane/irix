@@ -16,6 +16,8 @@
     {
       programs.dconf.enable = true;
 
+      environment.systemPackages = [ pkgs.bibata-cursors ];
+
       environment.variables = {
         GTK_THEME = "${theme-name}:dark";
         # Force Qt apps to use Wayland natively and respect qt5ct/qt6ct
@@ -35,6 +37,8 @@
           kdePackages.breeze-icons
           libsForQt5.qt5ct
           libsForQt5.qtstyleplugin-kvantum
+          kdePackages.qtsvg
+          kdePackages.qtwayland
         ];
         gtk = {
           enable = true;

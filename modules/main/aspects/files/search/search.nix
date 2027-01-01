@@ -40,16 +40,13 @@
 
           # --- Utilities & Viewers ---
           duckdb # Embeddable SQL OLAP database (required for yazi duckdb plugin)
-          kdePackages.qtsvg
-          kdePackages.qtwayland
           thunar
           tumbler
           thunar-volman
           thunar-archive-plugin
-          glow # Markdown renderer
-          desktop-file-utils # Command line utilities for working with .desktop files
           less # Pager
           tree
+          trash-cli # Interact with trashcan
         ];
 
         # ==========================================

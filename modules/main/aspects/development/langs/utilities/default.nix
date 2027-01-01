@@ -6,8 +6,9 @@
         graphviz
         prettierd
         rlwrap
-        socat
         tree-sitter
+        libxml2 # Provides xmllint for formatting XML/data
+        hexyl
       ];
       programs.direnv = {
         enable = true;

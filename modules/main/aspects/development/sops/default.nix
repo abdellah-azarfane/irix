@@ -10,6 +10,19 @@
           age.sshKeyPaths = [ config.preferences.sops.sshdKeyPath ];
         };
 
-        environment.systemPackages = [ pkgs.sops ];
+        environment.systemPackages = with pkgs; [
+          sops
+
+          # --- openssl ---
+          openssl
+          # --- Pass & Gnupg ---
+          # Required by Proton Bridge
+          pass
+          gnupg
+          age
+          #      proton-vpn
+          # --- Bitwarden ---
+          bitwarden-cli
+        ];
       };
   }
