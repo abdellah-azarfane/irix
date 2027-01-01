@@ -44,6 +44,11 @@
           "flakes"
         ];
         download-buffer-size = 134217728;
+
+        extra-trusted-public-keys = [
+
+        ];
+
         substituters = [
           "https://cache.nixos-cuda.org"
           "https://cache.nixos.org"
@@ -51,6 +56,7 @@
           "https://cache.xinux.uz"
           "https://cache.lantian.pub/lantian"
           "https://mandara.cachix.org"
+          "https://artcraft-nix.cachix.org"
         ];
         trusted-public-keys = [
           "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
@@ -59,6 +65,7 @@
           "cache.xinux.uz:BXCrtqejFjWzWEB9YuGB7X2MV4ttBur1N8BkwQRdH+0="
           "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
           "mandara.cachix.org-1:oOp26vScHzVwCDKAGScpvgPFE8r06UQpDyCdA5u1gh8="
+          "artcraft-nix.cachix.org-1:v9VqEk5AUclIqU2uaeWTNZOse05p4z2Lq7TJjiu7jM0="
         ];
       };
 
@@ -120,72 +127,43 @@
       environment.systemPackages =
         (with pkgs; [
           # --- Core System Utilities ---
-          # nixpkgs: GNU Core Utilities
-          coreutils # Basic GNU tools
-          # nixpkgs: Set of system utilities for Linux
-          util-linux # Includes lscpu
-          # nixpkgs: Tool that allows packages to find out information about other packages (wrapper script)
-          pkg-config
-          # nixpkgs: Tools for manipulating binaries (linker, assembler, etc.) (wrapper script)
-          binutils # Tools for manipulating binaries
+          coreutils # GNU Core Utilities
+          util-linux # Set of system utilities for Linux
+          pkg-config # Tool that allows packages to find out information about other packages (wrapper script)
+          binutils # Tools for manipulating binaries (linker, assembler, etc.) (wrapper script)
 
           # --- Hardware Information Tools ---
-          # nixpkgs: Hardware detection tool from openSUSE
           hwinfo # Hardware detection tool from openSUSE
-          # nixpkgs: Tool that reads information about your system's hardware from the BIOS
-          dmidecode # System hardware details
-          # nixpkgs: Full featured CLI system information tool
-          inxi # My swiss army knife
-          # nixpkgs: Provide detailed information on the hardware configuration of the machine
-          lshw # List hardware
-          # nixpkgs: Collection of programs for inspecting and manipulating configuration of PCI devices
-          pciutils # lspci
-          # nixpkgs: Tool for reading and parsing EDID data from monitors
-          read-edid # EDID information
-          # nixpkgs: Tools for monitoring the health of hard drives
-          smartmontools # S.M.A.R.T. monitoring
-          # nixpkgs: D-Bus service for power management
+          dmidecode # Tool that reads information about your system's hardware from the BIOS
+          inxi # Full featured CLI system information tool
+          lshw # Provide detailed information on the hardware configuration of the machine
+          pciutils # Collection of programs for inspecting and manipulating configuration of PCI devices
+          read-edid # Tool for reading and parsing EDID data from monitors
+          smartmontools # Tools for monitoring the health of hard drives
           upower # D-Bus service for power management
-          # nixpkgs: Tools for working with USB devices, such as lsusb
-          usbutils # lsusb
-          # nixpkgs: Simple tool for input event debugging
-          evtest # Live-test keyboards
-          # nixpkgs: Handles input devices in Wayland compositors and provides a generic X.Org input driver
-          libinput # Handle inputs in Wayland
-          # nixpkgs: Show battery status and other ACPI information
-          acpi # Battery/temperature info\
-          # nixpkgs: X event monitor
-          xev
-          # nixpkgs: GTK frontend for ratbagd mouse config daemon
-          piper
+          usbutils # Tools for working with USB devices, such as lsusb
+          evtest # Simple tool for input event debugging
+          libinput # Handles input devices in Wayland compositors and provides a generic X.Org input driver
+          acpi # Show battery status and other ACPI information
+          xev # X event monitor
+          piper # GTK frontend for ratbagd mouse config daemon
 
           # --- Display, Wayland & Clipboard Utilities ---
-          # nixpkgs: Xwayland outside your Wayland compositor
-          xwayland-satellite
-          # nixpkgs: This program allows you read and control device brightness
-          brightnessctl # Read & control device brightness
-          # nixpkgs: Graphical application for configuring displays in Wayland compositors
-          wdisplays # GUI for exploring and setting monitor options
-          # nixpkgs: Day/night gamma adjustments for Wayland
-          wlsunset # Gamma & temperature set for wayland supporting wlr-gamma-control-unstable-v1
-          # nixpkgs: Grab images from a Wayland compositor
-          grim # Screenshot utility for Wayland
-          # nixpkgs: Screenshot annotation tool inspired by Swappy and Flameshot
-          satty
-          # nixpkgs: Select a region in a Wayland compositor
-          slurp # Interactive area selection
-          # nixpkgs: Command-line copy/paste utilities for Wayland
-          wl-clipboard # Wayland clipboard utilities
-          # nixpkgs: Virtual Filesystem support library
-          gvfs
+          xwayland-satellite # Xwayland outside your Wayland compositor
+          brightnessctl # This program allows you read and control device brightness
+          wdisplays # Graphical application for configuring displays in Wayland compositors
+          wlsunset # Day/night gamma adjustments for Wayland
+          grim # Grab images from a Wayland compositor
+          satty # Screenshot annotation tool inspired by Swappy and Flameshot
+          slurp # Select a region in a Wayland compositor
+          wl-clipboard # Command-line copy/paste utilities for Wayland
+          gvfs # Virtual Filesystem support library
         ])
         ++ lib.optionals (pkgs.stdenv.hostPlatform.system == "x86_64-linux") [
-          # nixpkgs: Your Beat Saber Assistant
-          pkgs.bs-manager
+          pkgs.bs-manager # Your Beat Saber Assistant
         ];
 
       home-manager.users.${config.preferences.user.name} = {
-        # nixpkgs: Command line utilities for working with .desktop files
         home.packages = [ pkgs.desktop-file-utils ]; # Command line utilities for working with .desktop files
       };
     };

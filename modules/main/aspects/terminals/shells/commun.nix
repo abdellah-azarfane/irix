@@ -103,18 +103,12 @@ in
       };
 
       home.packages = (with pkgs; [
-        # nixpkgs: Multi-shell completion bridge for carapace
-        carapace-bridge
-        # nixpkgs: Generator for LS_COLORS with support for multiple color themes
-        vivid  # Used for LS_COLORS
-        # nixpkgs: Program which generates ASCII pictures of a cow with a message
-        cowsay # Generate ASCII pictures using a cow
-        # nixpkgs: Simulates the falling characters theme from The Matrix movie
-        cmatrix # We all know what this is
-        # nixpkgs: Grow bonsai trees in your terminal
-        cbonsai
-        # nixpkgs: Interactive ASCII name and synonym chart
-        ascii # Interactive ASCII name and symbol chart
+        carapace-bridge # Multi-shell completion bridge for carapace
+        vivid # Generator for LS_COLORS with support for multiple color themes
+        cowsay # Program which generates ASCII pictures of a cow with a message
+        cmatrix # Simulates the falling characters theme from The Matrix movie
+        cbonsai # Grow bonsai trees in your terminal
+        ascii # Interactive ASCII name and synonym chart
       ]) ++ lib.optionals (pkgs.stdenv.hostPlatform.isx86) [ pkgs.vial ];
     };
   };

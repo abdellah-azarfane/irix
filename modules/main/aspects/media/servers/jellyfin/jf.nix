@@ -1,8 +1,7 @@
 {...}: {
   flake.nixosModules.jellyfin = { pkgs, lib, ... }: {
     environment.systemPackages = with pkgs; [
-      # nixpkgs: Free Software Media System
-      jellyfin
+      jellyfin # Free Software Media System
       ];
   };
 }

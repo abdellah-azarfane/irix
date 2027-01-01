@@ -2,12 +2,10 @@
   flake.nixosModules.misc = { pkgs, ... }:{
   environment.systemPackages = with pkgs; [
     # --- API Clients ---
-    # nixpkgs: Simple API client (postman like) in your terminal
-    atac # Feature-full API client TUI in Rust
+    atac # Simple API client (postman like) in your terminal
 
     # --- JSON Tools ---
-    # nixpkgs: Terminal JSON viewer
-    fx # Terminal JSON viewer & processor
+    fx # Terminal JSON viewer
   ];
 };
 }

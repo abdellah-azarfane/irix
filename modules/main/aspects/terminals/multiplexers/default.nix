@@ -1,8 +1,7 @@
 {
   flake.nixosModules.multiplexers = 
     {  pkgs, config, ...}: {
-      # nixpkgs: Terminal workspace with batteries included
-      environment.systemPackages = [pkgs.zellij];
+      environment.systemPackages = [pkgs.zellij]; # Terminal workspace with batteries included
       programs.tmux = {
         enable = true;
         clock24 = true;

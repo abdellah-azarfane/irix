@@ -17,14 +17,11 @@
 
       environment.systemPackages = with pkgs; [
         # --- Documentation ---
-        # nixpkgs: Very fast implementation of tldr in Rust
-        tealdeer # Alternative fast Rust client
+        tealdeer # Very fast implementation of tldr in Rust
 
         # --- Misc ---
-        # nixpkgs: Terminal based slideshow tool
         presenterm # Terminal based slideshow tool
-        # nixpkgs: Shell history suggest box - easily view, navigate, search and use your command history
-        hstr # Shell history suggest box (bound to <C-H> on Shell)
+        hstr # Shell history suggest box - easily view, navigate, search and use your command history
       ];
     };
 }

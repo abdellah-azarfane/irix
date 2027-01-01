@@ -19,11 +19,6 @@
     import-tree.url = "github:denful/import-tree";
     flake-file.url = "github:denful/flake-file";
 
-    nix-craftapps = {
-      url = "github:olafkfreund/nix-craftapps";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 

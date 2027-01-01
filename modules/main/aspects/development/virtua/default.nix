@@ -11,40 +11,28 @@
     in
     {
       environment.systemPackages = with pkgs; [
-        # nixpkgs: Graphical configuration utility for RouterOS-based devices
-        winbox
-        # nixpkgs: Run Windows apps on Linux with seamless integration
-        winboat
-        # nixpkgs: Remote desktop client written in GTK
-        remmina
-        # nixpkgs: Fast, Declarative, Reproducible, and Composable Developer Environments
-        devenv
+        winbox # Graphical configuration utility for RouterOS-based devices
+        winboat # Run Windows apps on Linux with seamless integration
+        remmina # Remote desktop client written in GTK
+        devenv # Fast, Declarative, Reproducible, and Composable Developer Environments
 
         # Supports both 32-bit and 64-bit Windows apps (WoW64)
-        # nixpkgs: Open Source implementation of the Windows API on top of X, OpenGL, and Unix
-        wineWow64Packages.waylandFull
+        wineWow64Packages.waylandFull # Open Source implementation of the Windows API on top of X, OpenGL, and Unix
 
         # Essential for installing missing DLLs, fonts, .NET, VC++ runtimes, and VB6
-        # nixpkgs: Script to install DLLs needed to work around problems in Wine
-        winetricks
+        winetricks # Script to install DLLs needed to work around problems in Wine
 
         # Utility tools often needed by Windows installers & winetricks
-        # nixpkgs: Free Software for extracting Microsoft cabinet files
-        cabextract
+        cabextract # Free Software for extracting Microsoft cabinet files
         # --- QEMU/KVM & Passthrough ---
-        # nixpkgs: Desktop user interface for managing virtual machines
-        virt-manager # ADDED: To create and manage the VM
+        virt-manager # Desktop user interface for managing virtual machines
 
         # --- Kubernetes TUI ---
-        # nixpkgs: Kubernetes CLI To Manage Your Clusters In Style
-        k9s # Kubernetes TUI management
-        # nixpkgs: Free Software for extracting Microsoft cabinet files
-        cabextract
+        k9s # Kubernetes CLI To Manage Your Clusters In Style
+        cabextract # Free Software for extracting Microsoft cabinet files
         # --- Docker TUI ---
-        # nixpkgs: Simple terminal UI for both docker and docker-compose
-        lazydocker # Docker management TUI
-        # nixpkgs: Docker CLI plugin to define and run multi-container applications with Docker
-        docker-compose
+        lazydocker # Simple terminal UI for both docker and docker-compose
+        docker-compose # Docker CLI plugin to define and run multi-container applications with Docker
       ];
 
       # Ensure graphics drivers are actually enabled

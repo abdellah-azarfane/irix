@@ -7,43 +7,30 @@
     {
       environment.systemPackages = with pkgs; [
         # --- PDF & Research Workhorses ---
-        # nixpkgs: Core component for zathura PDF viewer
-        zathura # The ultimate minimalist PDF viewer
-        # nixpkgs: Conversion between documentation formats
-        pandoc
-        # nixpkgs: PDF editing platform runnable as a desktop app
-        stirling-pdf-desktop
+        zathura # Core component for zathura PDF viewer
+        pandoc # Conversion between documentation formats
+        stirling-pdf-desktop # PDF editing platform runnable as a desktop app
+        pdfcraft # Open-source PDF workbench for reading, organizing, and securing documents
 
         # --- CLI PDF Tools ---
-        # nixpkgs: C++ library and set of programs that inspect and manipulate the structure of PDF files
-        qpdf # Better than Stirling-PDF for command-line manipulation
-        # nixpkgs: Command-line tool for working with PDFs
-        pdftk # Essential for splitting/merging PDFs
+        qpdf # C++ library and set of programs that inspect and manipulate the structure of PDF files
+        pdftk # Command-line tool for working with PDFs
         # E-book
-        # nixpkgs: Ebook reader application supporting PDF, DjVu, EPUB, FB2 and many more formats
-        koreader
-        # nixpkgs: Spell checker
-        hunspell
-        # nixpkgs: Hunspell dictionary for English (United States) from Wordlist
-        hunspellDicts.en-us
-        # nixpkgs: Hunspell dictionary for French (any variant) from Dicollecte
-        hunspellDicts.fr-any
-        # nixpkgs: Proofreading program for English, French German, Polish, and more
-        languagetool
+        koreader # Ebook reader application supporting PDF, DjVu, EPUB, FB2 and many more formats
+        hunspell # Spell checker
+        hunspellDicts.en-us # Hunspell dictionary for English (United States) from Wordlist
+        hunspellDicts.fr-any # Hunspell dictionary for French (any variant) from Dicollecte
+        languagetool # Proofreading program for English, French German, Polish, and more
 
         # --- OCR & Spell Checking ---
-        # nixpkgs: OCR engine
-        tesseract # OCR Engine
-        # nixpkgs: Generic spell checking library
-        enchant.dev
-        # nixpkgs: Interactive spell-checking program for Unix
-        ispell # Interactive spell checker (used by Doom Emacs)
+        tesseract # OCR engine
+        enchant.dev # Generic spell checking library
+        ispell # Interactive spell-checking program for Unix
       ];
 
       home-manager.users.${user} = {
         home.packages = with pkgs; [
-          # nixpkgs: Render markdown on the CLI, with pizzazz
-          glow # Markdown renderer
+          glow # Render markdown on the CLI, with pizzazz
         ];
 
         xdg.configFile."zathura/zathurarc".text =

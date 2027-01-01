@@ -28,8 +28,7 @@
     {
     home-manager.users.${user} = {
       home.packages = with pkgs; [
-        # nixpkgs: Actively maintained, feature-rich and performance oriented, neofetch like system information tool
-        random-fastfetch # fastfetch with custom script
+        random-fastfetch # Actively maintained, feature-rich and performance oriented, neofetch like system information tool
       ];
       xdg.configFile."fastfetch/config.jsonc" = {
         source = ../fastfetch/config.jsonc;

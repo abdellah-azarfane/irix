@@ -22,10 +22,8 @@
     in
     {
       environment.systemPackages = [
-        # nixpkgs: Free and open source software for video recording and live streaming
-        obsWrapped
-        # nixpkgs: Screen recorder that has minimal impact on system performance by recording a window using the GPU only
-        pkgs.gpu-screen-recorder
+        obsWrapped # Free and open source software for video recording and live streaming
+        pkgs.gpu-screen-recorder # Screen recorder that has minimal impact on system performance by recording a window using the GPU only
       ];
     };
 }

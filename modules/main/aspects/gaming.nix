@@ -18,10 +18,8 @@
       };
 
       environment.systemPackages = with pkgs; [
-        # nixpkgs: Run commands in the same FHS environment that is used for Steam
-        steam-run
-        # nixpkgs: Native GOG, Epic, and Amazon Games Launcher for Linux, Windows and Mac
-        heroic
+        steam-run # Run commands in the same FHS environment that is used for Steam
+        heroic # Native GOG, Epic, and Amazon Games Launcher for Linux, Windows and Mac
       ];
     };
 }

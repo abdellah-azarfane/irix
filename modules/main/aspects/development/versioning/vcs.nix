@@ -7,8 +7,7 @@
     home-manager.users.${user} = {
 
       home.packages = with pkgs; [
-        # nixpkgs: GIT utilities -- repo summary, repl, changelog population, author commit percentages and more
-        git-extras # Keeps your lightweight shell aliases
+        git-extras # GIT utilities -- repo summary, repl, changelog population, author commit percentages and more
       ];
 
       # ==========================================
