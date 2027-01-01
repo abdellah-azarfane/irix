@@ -10,6 +10,7 @@
     imports = [ self.nixosModules.info ];
 
     environment.systemPackages = with pkgs; [
+      # nixpkgs: Simple workload generator for POSIX systems
       stress # Perform stress tests on CPU
     ];
 
@@ -17,13 +18,21 @@
       home.packages = with pkgs; [
 
         # Monitoring
+        # nixpkgs: Collection of demos and test programs for OpenGL and Mesa
         mesa-demos # OpenGL & Mesa tools (glxinfo, glxgears, etc.)
+        # nixpkgs: Command-line benchmarking tool
         hyperfine # Command-line benchmarking tool
+        # nixpkgs: Set of small useful utilities that use the proc filesystem (such as fuser, killall and pstree)
         psmisc # killall, pstree, etc.
+        # nixpkgs: Tools for reading hardware sensors - maintained fork
         lm_sensors # Tools for reading hardware sensors
+        # nixpkgs: Modern replacement for ps written in Rust
         procs # Rustified ps
+        # nixpkgs: Logfile Navigator
         lnav # Logfile navigator
+        # nixpkgs: Tool for monitoring the progress of data through a pipeline
         pv # Monitor progress using bars
+        # nixpkgs: Task spooler - batch queue
         ts # Task spooler
       ];
 

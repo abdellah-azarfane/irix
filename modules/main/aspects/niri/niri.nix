@@ -108,20 +108,15 @@
             {
               geometry-corner-radius = 10;
               clip-to-geometry = true;
-            }
-            {
-              matches = [ { app-id = "dev.zed.Zed"; } ];
               opacity = 0.78;
               background-effect = {
                 blur = true;
               };
             }
+
             {
               matches = [ { app-id = "^kitty$"; } ];
               draw-border-with-background = false;
-              background-effect = {
-                blur = true;
-              };
             }
             {
               matches = [ { app-id = "^kitty-floating$"; } ];
@@ -133,9 +128,7 @@
               default-window-height = {
                 proportion = 0.60;
               };
-              background-effect = {
-                blur = true;
-              };
+
             }
           ];
           # ============================================================================

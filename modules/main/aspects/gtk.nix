@@ -16,6 +16,7 @@
     {
       programs.dconf.enable = true;
 
+      # nixpkgs: Material Based Cursor Theme
       environment.systemPackages = [ pkgs.bibata-cursors ];
 
       environment.variables = {
@@ -30,14 +31,23 @@
       home-manager.users.${username} = { config, ... }: {
         xdg.enable = true;
         home.packages = with pkgs; [
+          # nixpkgs: Unofficial GTK 3 port of libadwaita
           adw-gtk3
+          # nixpkgs: GTK settings editor, designed to work properly in wlroots-based Wayland environment
           nwg-look
+          # nixpkgs: Qt6 Configuration Tool
           kdePackages.qt6ct
+          # nixpkgs: SVG-based Qt5 theme engine plus a config tool and extra themes
           kdePackages.qtstyleplugin-kvantum
+          # nixpkgs: Breeze icon theme
           kdePackages.breeze-icons
+          # nixpkgs: Qt5 Configuration Tool
           libsForQt5.qt5ct
+          # nixpkgs: SVG-based Qt5 theme engine plus a config tool and extra themes
           libsForQt5.qtstyleplugin-kvantum
+          # nixpkgs: Cross-platform application framework for C++
           kdePackages.qtsvg
+          # nixpkgs: Cross-platform application framework for C++
           kdePackages.qtwayland
         ];
         gtk = {

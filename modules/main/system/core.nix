@@ -120,43 +120,72 @@
       environment.systemPackages =
         (with pkgs; [
           # --- Core System Utilities ---
+          # nixpkgs: GNU Core Utilities
           coreutils # Basic GNU tools
+          # nixpkgs: Set of system utilities for Linux
           util-linux # Includes lscpu
+          # nixpkgs: Tool that allows packages to find out information about other packages (wrapper script)
           pkg-config
+          # nixpkgs: Tools for manipulating binaries (linker, assembler, etc.) (wrapper script)
           binutils # Tools for manipulating binaries
 
           # --- Hardware Information Tools ---
+          # nixpkgs: Hardware detection tool from openSUSE
           hwinfo # Hardware detection tool from openSUSE
+          # nixpkgs: Tool that reads information about your system's hardware from the BIOS
           dmidecode # System hardware details
+          # nixpkgs: Full featured CLI system information tool
           inxi # My swiss army knife
+          # nixpkgs: Provide detailed information on the hardware configuration of the machine
           lshw # List hardware
+          # nixpkgs: Collection of programs for inspecting and manipulating configuration of PCI devices
           pciutils # lspci
+          # nixpkgs: Tool for reading and parsing EDID data from monitors
           read-edid # EDID information
+          # nixpkgs: Tools for monitoring the health of hard drives
           smartmontools # S.M.A.R.T. monitoring
+          # nixpkgs: D-Bus service for power management
           upower # D-Bus service for power management
+          # nixpkgs: Tools for working with USB devices, such as lsusb
           usbutils # lsusb
+          # nixpkgs: Simple tool for input event debugging
           evtest # Live-test keyboards
+          # nixpkgs: Handles input devices in Wayland compositors and provides a generic X.Org input driver
           libinput # Handle inputs in Wayland
+          # nixpkgs: Show battery status and other ACPI information
           acpi # Battery/temperature info\
+          # nixpkgs: X event monitor
           xev
+          # nixpkgs: GTK frontend for ratbagd mouse config daemon
           piper
 
           # --- Display, Wayland & Clipboard Utilities ---
+          # nixpkgs: Xwayland outside your Wayland compositor
           xwayland-satellite
+          # nixpkgs: This program allows you read and control device brightness
           brightnessctl # Read & control device brightness
+          # nixpkgs: Graphical application for configuring displays in Wayland compositors
           wdisplays # GUI for exploring and setting monitor options
+          # nixpkgs: Day/night gamma adjustments for Wayland
           wlsunset # Gamma & temperature set for wayland supporting wlr-gamma-control-unstable-v1
+          # nixpkgs: Grab images from a Wayland compositor
           grim # Screenshot utility for Wayland
+          # nixpkgs: Screenshot annotation tool inspired by Swappy and Flameshot
           satty
+          # nixpkgs: Select a region in a Wayland compositor
           slurp # Interactive area selection
+          # nixpkgs: Command-line copy/paste utilities for Wayland
           wl-clipboard # Wayland clipboard utilities
+          # nixpkgs: Virtual Filesystem support library
           gvfs
         ])
         ++ lib.optionals (pkgs.stdenv.hostPlatform.system == "x86_64-linux") [
+          # nixpkgs: Your Beat Saber Assistant
           pkgs.bs-manager
         ];
 
       home-manager.users.${config.preferences.user.name} = {
+        # nixpkgs: Command line utilities for working with .desktop files
         home.packages = [ pkgs.desktop-file-utils ]; # Command line utilities for working with .desktop files
       };
     };

@@ -47,6 +47,7 @@
 
       # System packages
       environment.systemPackages = with pkgs; [
+        # nixpkgs: Khronos official Vulkan Tools and Utilities
         vulkan-tools
       ];
 
